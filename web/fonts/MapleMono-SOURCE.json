@@ -1,0 +1,21 @@
+{
+  "project": "https://github.com/subframe7536/maple-font",
+  "version": "v7.9",
+  "source": "MapleMono-CN-unhinted.zip",
+  "sourceSha256": "d41cb72721e99cfe4fbd1a7b0f182a013457de46aa612018f924dd024699d3b9",
+  "conversion": "Unmodified glyphs, lossless TTF to WOFF2 with fontTools",
+  "files": [
+    {
+      "file": "MapleMono-CN-Regular.woff2",
+      "sha256": "55a087e5cbc069f87737a6d02722247825570627ac58bea58798cc5f1c0ec923"
+    },
+    {
+      "file": "MapleMono-CN-Medium.woff2",
+      "sha256": "8433645da5b16e28d1a6473ee4b22437937bde1276b0da9deb7d0484b37fa3f6"
+    },
+    {
+      "file": "MapleMono-CN-SemiBold.woff2",
+      "sha256": "156515c4bc5050697fae7dd9d1e9882f19e04085dfe70c5f2ed5037943a1857b"
+    }
+  ]
+}

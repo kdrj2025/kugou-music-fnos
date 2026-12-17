@@ -1,0 +1,26 @@
+@font-face {
+  font-family: "Maple Mono CN";
+  src: url("fonts/MapleMono-CN-Regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Maple Mono CN";
+  src: url("fonts/MapleMono-CN-Medium.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Maple Mono CN";
+  src: url("fonts/MapleMono-CN-SemiBold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+.lyrics-window .lyric-line,
+.lyrics-window .lyrics-empty {
+  font-family: "Maple Mono CN", "PingFang SC", "Microsoft YaHei", monospace;
+  font-synthesis: none;
+}

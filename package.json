@@ -1,0 +1,31 @@
+{
+  "name": "kugou-music-fnos",
+  "version": "0.5.19",
+  "private": true,
+  "description": "酷狗概念版 · 飞牛 fnOS 原生应用",
+  "scripts": {
+    "start": "node server/app.cjs",
+    "test": "node --test tests/*.test.cjs",
+    "build": "node scripts/build.cjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "axios": "^1.12.2",
+    "big-integer": "^1.6.52",
+    "crypto-js": "^4.2.0",
+    "express": "^4.21.2",
+    "form-data": "^4.0.4",
+    "music-metadata": "^11.9.0",
+    "pako": "^2.1.0",
+    "qrcode": "^1.5.4",
+    "url": "^0.11.4"
+  },
+  "devDependencies": {
+    "@trimjs/web-app": "0.4.2",
+    "esbuild": "^0.25.10",
+    "jsdom": "^26.1.0"
+  },
+  "author": "LiuWei"
+}

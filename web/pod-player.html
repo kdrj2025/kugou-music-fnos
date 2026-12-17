@@ -1,0 +1,263 @@
+<!doctype html>
+<html data-version="0.5.19" lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>酷狗概念版 · 正在播放</title>
+<style>
+:root{color-scheme:dark;--bg:#101820;--text:#eff2f3;--muted:#8f9b9e;--dim:#64757c;--line:#ffffff12;--accent:#b7cfb9}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);overflow:hidden;height:100dvh}
+button{border:0;background:none;color:inherit;cursor:pointer;font:inherit;padding:0}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+button svg{pointer-events:none}
+h1,h2,p{margin:0}
+button:hover{color:#fff}
+button:active{transform:translateY(1px)}
+[hidden]{display:none!important}
+
+.bg{position:fixed;inset:-12%;z-index:0;overflow:hidden;pointer-events:none;opacity:.55;filter:blur(90px) saturate(1.15)}
+.bg img{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.bg img.on{opacity:.85}
+.bg:after{content:"";position:absolute;inset:0;background:radial-gradient(110% 80% at 22% 28%,transparent,#0b1117 62%),linear-gradient(180deg,#0d141b00,#0b1117d9 78%)}
+
+.shell{position:relative;z-index:1;height:100dvh;display:flex;flex-direction:column}
+
+.top{height:76px;flex:0 0 auto;display:flex;align-items:center;padding:0 30px;position:relative}
+.top .back{display:inline-flex;align-items:center;gap:9px;font-size:12px;color:#c8d3d6;height:36px;padding:0 14px 0 10px;border-radius:999px;border:1px solid var(--line);background:#ffffff08}
+.top .back:hover{background:#ffffff12;color:#fff}
+.top .back svg{width:16px;height:16px}
+.brand{position:absolute;left:50%;transform:translateX(-50%);text-align:center;line-height:1.15}
+.brand b{font-size:16px;font-weight:600;letter-spacing:.16em;color:#e8efef}
+.brand span{display:block;margin-top:3px;font-size:8px;letter-spacing:.34em;color:#7d8b90}
+.top .meta{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.18em;color:#9fb0b4;border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:#ffffff06}
+.top .meta .dot{width:5px;height:5px;border-radius:50%;background:#9dbfb6}
+
+.main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:56px;padding:0 62px 8px}
+.left{display:flex;flex-direction:column;align-items:center;min-width:0}
+.art{position:relative;width:min(336px,43vh);aspect-ratio:1;flex:0 0 auto}
+.disc{position:absolute;top:50%;left:56%;width:88%;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,#12181d 0 2px,#1d262c 2px 4px);box-shadow:0 30px 70px #0000008c,inset 0 0 0 1px #ffffff0f}
+.disc:after{content:"";position:absolute;inset:31%;border-radius:50%;background:radial-gradient(circle,#0b1014,#151d23);box-shadow:inset 0 0 0 1px #ffffff10}
+.art.spin .disc{animation:spin 18s linear infinite}
+@keyframes spin{to{transform:translateY(-50%) rotate(360deg)}}
+.cover{position:relative;z-index:2;width:100%;height:100%;border-radius:14px;overflow:hidden;background:#1b262e;box-shadow:0 34px 70px #00000094,0 0 0 1px #ffffff14}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover .ph{width:100%;height:100%;display:grid;place-items:center;color:#8ea3ab}
+.cover .ph svg{width:44%;height:44%;stroke-width:1.2}
+
+.headline{margin-top:28px;text-align:center;max-width:100%}
+.headline .eyebrow{font-size:9px;letter-spacing:.34em;color:#8fa0a4;margin-bottom:13px;display:flex;align-items:center;justify-content:center;gap:10px}
+.headline .eyebrow i{display:block;width:26px;height:1px;background:#ffffff2b}
+.headline h1{font-size:25px;font-weight:600;letter-spacing:-.3px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.headline p{margin-top:11px;font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+
+.right{min-width:0;display:flex;flex-direction:column;justify-content:center;gap:24px;padding-right:6px}
+.right .sec{font-size:10px;letter-spacing:.22em;color:#7f8f94;display:flex;align-items:center;justify-content:space-between}
+.right .body{font-size:13px;line-height:1.95;color:#b9c6c9;max-height:34vh;overflow:hidden}
+.right .body b{color:#eaf1f1;font-weight:600}
+.right .kv{display:grid;grid-template-columns:56px 1fr;gap:12px 14px;font-size:12px;color:#a9b7bb}
+.right .kv span{color:#718087;letter-spacing:.12em;font-size:10px;padding-top:1px}
+.right .kv div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.right .hint{font-size:11px;color:#6c7b80;letter-spacing:.05em}
+.right .waves{display:flex;align-items:flex-end;gap:3px;height:16px}
+.right .waves i{width:3px;background:#9fb9b7;border-radius:2px;opacity:.45;height:35%}
+.right.pulse .waves i{animation:wv 1.1s ease-in-out infinite}
+.right.pulse .waves i:nth-child(2){animation-delay:.15s}
+.right.pulse .waves i:nth-child(3){animation-delay:.3s}
+.right.pulse .waves i:nth-child(4){animation-delay:.45s}
+@keyframes wv{0%,100%{height:30%}50%{height:100%}}
+
+.foot{flex:0 0 auto;padding:0 34px 20px;display:flex;flex-direction:column;gap:8px}
+.timeline{display:flex;align-items:center;gap:14px;font-size:10px;color:#8b999e;font-variant-numeric:tabular-nums}
+.timeline .bar{position:relative;flex:1;height:18px;display:flex;align-items:center;cursor:pointer}
+.timeline .rail{position:absolute;left:0;right:0;height:2px;border-radius:2px;background:#ffffff1f}
+.timeline .fill{position:absolute;left:0;height:2px;border-radius:2px;background:#cfe0da;width:0}
+.timeline .knob{position:absolute;left:0;width:9px;height:9px;border-radius:50%;background:#e8f1ec;transform:translate(-50%,0);box-shadow:0 2px 8px #0007;pointer-events:none;opacity:0}
+.timeline .bar:hover .knob{opacity:1}
+.timeline input{position:absolute;inset:0;width:100%;opacity:0;margin:0;appearance:none;-webkit-appearance:none;cursor:pointer}
+
+.controls{position:relative;height:58px;display:flex;align-items:center}
+.tools{display:flex;align-items:center;gap:6px}
+.tools button{width:38px;height:38px;border-radius:50%;color:#aab7ba;display:grid;place-items:center}
+.tools button:hover{background:#ffffff10;color:#fff}
+.center{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:26px}
+.center button{width:42px;height:42px;border-radius:50%;color:#c9d5d7;display:grid;place-items:center}
+.center button:hover{background:#ffffff10;color:#fff}
+.center .play{width:56px;height:56px;background:#e7efe9;color:#12202a;box-shadow:0 12px 30px #00000059}
+.center .play:hover{background:#fff;color:#0d1a23}
+.center .play svg{width:23px;height:23px;fill:currentColor;stroke:none}
+.side{display:flex;align-items:center;gap:16px;margin-left:auto;color:#8d9b9f}
+.side .q{font-size:9px;letter-spacing:.16em;border:1px solid #cda35266;color:#d3b071;border-radius:4px;padding:2px 6px}
+.vol{width:86px;height:3px;accent-color:#cfe0da}
+.footnote{text-align:center;font-size:9px;letter-spacing:.22em;color:#5f6d72}
+
+
+/* ---------- 播放外观：背景动效 ---------- */
+.ambient-layer{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:strict;opacity:.6;--a:#70e6b7;--b:#6174ec;--c:#c686d6;mix-blend-mode:screen}
+.ambient-scene{display:none;position:absolute;inset:0}
+.ambient-scene i{position:absolute;display:block}
+[data-background="aurora"] .ambient-aurora,[data-background="nebula"] .ambient-nebula,[data-background="ripple"] .ambient-ripple,[data-background="firefly"] .ambient-firefly,[data-background="meteor"] .ambient-meteor{display:block}
+[data-background="none"] .ambient-layer{display:none}
+.ambient-aurora i{width:90vw;height:32vh;left:2%;top:17%;border-radius:50%;background:linear-gradient(100deg,transparent,var(--a),var(--b),transparent);filter:blur(65px);opacity:.29;transform:rotate(-25deg);animation:aurora-drift 19s ease-in-out infinite alternate}
+.ambient-aurora i:nth-child(2){left:40%;top:50%;width:70vw;background:linear-gradient(110deg,transparent,var(--b),var(--c),transparent);animation-delay:-9s;animation-duration:26s}
+.ambient-aurora i:nth-child(3){left:-35%;top:60%;width:90vw;opacity:.18;animation-delay:-17s}
+@keyframes aurora-drift{from{transform:translate3d(-7%,5%,0) rotate(-25deg) scaleY(.65)}to{transform:translate3d(10%,-18%,0) rotate(-8deg) scaleY(1.4)}}
+.ambient-nebula i{height:60vw;width:60vw;left:-18%;top:-30%;border-radius:45%;background:radial-gradient(ellipse,var(--c),transparent 66%);opacity:.45;filter:blur(48px);animation:nebula-orbit 32s ease-in-out infinite alternate}
+.ambient-nebula i:nth-child(2){left:45%;top:10%;background:radial-gradient(ellipse,var(--b),transparent 67%);animation-delay:-16s;animation-duration:37s}
+.ambient-nebula i:nth-child(3){left:8%;top:65%;height:40vw;width:80vw;background:radial-gradient(ellipse,var(--a),transparent 66%);animation-delay:-8s}
+@keyframes nebula-orbit{from{transform:translate3d(-8%,0,0) rotate(-20deg) scale(.8)}to{transform:translate3d(18%,12%,0) rotate(50deg) scale(1.15)}}
+.ambient-ripple{background:radial-gradient(ellipse at 75% 35%,#639ea31d,transparent 65%)}
+.ambient-ripple i{width:85vmax;height:85vmax;left:73%;top:42%;border-radius:50%;border:1px solid #82c9d860;box-shadow:0 0 60px #82c9d80b,inset 0 0 35px #82c9d808;animation:water-expand 18s linear infinite}
+.ambient-ripple i:nth-child(2){animation-delay:-4.5s}
+.ambient-ripple i:nth-child(3){animation-delay:-9s}
+.ambient-ripple i:nth-child(4){animation-delay:-13.5s}
+@keyframes water-expand{0%{transform:translate(-50%,-50%) scale(.08);opacity:0}15%{opacity:.8}100%{transform:translate(-50%,-50%) scale(1.2);opacity:0}}
+.ambient-firefly{background:radial-gradient(ellipse at 20% 90%,#84ad6230,transparent 50%)}
+.ambient-firefly i{width:4px;height:4px;border-radius:50%;left:var(--x);top:var(--y);background:#d6e9ae;box-shadow:0 0 12px 3px #c5dc9e55;animation:firefly-float var(--duration) ease-in-out var(--delay) infinite alternate}
+.ambient-firefly i:nth-child(3n){width:2px;height:2px;background:#a4dccb;box-shadow:0 0 9px 2px #a4dccb44}
+@keyframes firefly-float{0%{transform:translate3d(-15px,20px,0);opacity:.1}40%{opacity:.8}100%{transform:translate3d(35px,-75px,0);opacity:.15}}
+.ambient-meteor{background-image:radial-gradient(1px 1px at 13% 20%,#fff9 95%,transparent),radial-gradient(1px 1px at 73% 18%,#fff8 95%,transparent),radial-gradient(1px 1px at 89% 63%,#fff6 95%,transparent),radial-gradient(1.5px 1.5px at 35% 77%,#fff7 95%,transparent),radial-gradient(1px 1px at 58% 43%,#fff8 95%,transparent);background-size:347px 307px;opacity:.7}
+.ambient-meteor i{width:210px;height:1px;left:var(--x);top:var(--y);background:linear-gradient(90deg,transparent,#becdff);transform:rotate(135deg);filter:drop-shadow(0 0 4px #a6baff);animation:meteor-fall var(--duration) linear var(--delay) infinite}
+@keyframes meteor-fall{0%{transform:translate3d(0,0,0) rotate(135deg);opacity:0}4%{opacity:.9}22%{transform:translate3d(-450px,450px,0) rotate(135deg);opacity:0}100%{transform:translate3d(-450px,450px,0) rotate(135deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ambient-scene i{animation:none!important}}
+
+.top .look{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:#ffffff08;font-size:11px;color:#cdd8da;margin-left:auto}
+.top .look:hover{background:#ffffff14;color:#fff}
+.top .look b{font-weight:500;font-size:10px;color:#9fb3b6;letter-spacing:.06em}
+.top .meta{margin-left:10px}
+.look-dialog{padding:0;border:1px solid #ffffff1f;border-radius:16px;background:#141d25;color:var(--text);width:min(560px,calc(100vw - 32px));box-shadow:0 26px 80px #000000b3}
+.look-dialog::backdrop{background:#05090cd9;backdrop-filter:blur(4px)}
+.look-head{display:flex;align-items:center;justify-content:space-between;padding:20px 22px 8px}
+.look-head h2{font-size:15px;font-weight:600;letter-spacing:.02em}
+.look-head button{width:30px;height:30px;border-radius:50%;color:#93a3a7;display:grid;place-items:center}
+.look-head button:hover{background:#ffffff12;color:#fff}
+.look-note{padding:0 22px;font-size:11px;color:#7f9096}
+.look-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:16px 22px 6px}
+.look-card{display:flex;flex-direction:column;gap:7px;padding:9px;border-radius:11px;border:1px solid #ffffff14;background:#ffffff06;text-align:left;color:#c3d0d3}
+.look-card:hover{border-color:#ffffff2b;background:#ffffff0d;color:#fff}
+.look-card[aria-pressed="true"]{border-color:#cfe0da75;box-shadow:0 0 0 1px #cfe0da40 inset;background:#ffffff10}
+.look-card strong{font-size:11.5px;font-weight:600;color:#e6efef}
+.look-card small{font-size:9px;color:#7e8f94;line-height:1.5}
+.bg-thumb{height:64px;border-radius:8px;display:block;position:relative;overflow:hidden;background:#131e28}
+.bg-thumb:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,#81d3ae77,transparent 60%)}
+.thumb-none:after{background:linear-gradient(145deg,#273a46,#17232e)}
+.thumb-aurora:after{background:linear-gradient(150deg,transparent 15%,#73ddaa99 40%,#8e77d377 65%,transparent 85%);filter:blur(11px);animation:thumb-glow 8s ease-in-out infinite alternate}
+.thumb-nebula:after{background:radial-gradient(ellipse at 25% 30%,#d394bbaa,transparent 60%),radial-gradient(ellipse at 85% 70%,#7377dccc,transparent 60%);animation:thumb-glow 12s ease-in-out infinite alternate}
+.thumb-ripple:after{border-radius:50%;width:150px;height:150px;left:30%;top:-35%;background:repeating-radial-gradient(circle,transparent 0 13px,#8ebbc355 14px 15px,transparent 16px 25px)}
+.thumb-firefly:after{background:radial-gradient(circle at 22% 65%,#eef4c8 1.6px,transparent 3.4px),radial-gradient(circle at 65% 30%,#eef4c8 2.4px,transparent 4.4px),radial-gradient(circle at 80% 75%,#eef4c8 1.6px,transparent 3.4px),radial-gradient(ellipse at bottom,#8a9d5588,transparent)}
+.thumb-meteor:after{background:linear-gradient(135deg,transparent 48%,#d1d7ffcc 49%,transparent 50%) 0 0/95px 65px,radial-gradient(1.4px 1.4px at 70% 20%,white,transparent);background-repeat:no-repeat}
+@keyframes thumb-glow{to{transform:scale(1.25) translate(6%,8%)}}
+.look-foot{display:flex;align-items:center;justify-content:space-between;padding:14px 22px 20px;font-size:9px;letter-spacing:.2em;color:#617379}
+.look-done{height:32px;padding:0 20px;border-radius:999px;background:#e7efe9;color:#12202a;font-size:12px;font-weight:600}
+.look-done:hover{background:#fff}
+@media (max-width:600px){.look-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media (max-width:900px){
+  .main{grid-template-columns:1fr;gap:20px;padding:0 26px 6px;align-content:center}
+  .right{display:none}
+  .art{width:min(250px,32vh)}
+  .headline h1{font-size:20px}
+}
+/* 手机端：顶部不再绝对居中，控制栏不再绝对定位，避免与品牌、音量重叠 */
+@media (max-width:600px){
+  .top{height:auto;padding:10px 12px;gap:8px}
+  .brand{position:static;transform:none;text-align:left;flex:1 1 auto;min-width:0}
+  .brand b{font-size:13.5px;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand span{display:none}
+  .top .back{height:32px;padding:0 11px 0 7px;font-size:11px;flex:0 0 auto}
+  .top .look{height:32px;padding:0 11px;font-size:11px;flex:0 0 auto}
+  .top .look b{display:none}
+  .top .meta{display:none}
+  .main{padding:0 18px 4px;gap:12px}
+  .art{width:min(224px,30vh)}
+  .headline{margin-top:16px}
+  .headline .eyebrow{margin-bottom:9px}
+  .headline h1{font-size:18px;line-height:1.42}
+  .headline p{font-size:11px}
+  .foot{padding:0 16px 10px}
+  .timeline{gap:10px}
+  .controls{height:auto;padding:2px 0 0;justify-content:center}
+  .tools,.side{display:none}
+  .center{position:static;transform:none;gap:22px}
+  .center .play{width:54px;height:54px}
+  .footnote{margin-top:4px}
+}
+</style>
+</head>
+<body>
+<div class="bg"><img id="bgimg" alt=""></div>
+<div class="ambient-layer" aria-hidden="true"><div class="ambient-scene ambient-aurora"><i></i><i></i><i></i></div><div class="ambient-scene ambient-nebula"><i></i><i></i><i></i></div><div class="ambient-scene ambient-ripple"><i></i><i></i><i></i><i></i></div><div class="ambient-scene ambient-firefly"><i style="--x:7%;--y:11%;--duration:8s;--delay:-0.0s"></i><i style="--x:44%;--y:34%;--duration:9s;--delay:-1.7s"></i><i style="--x:81%;--y:57%;--duration:10s;--delay:-3.4s"></i><i style="--x:21%;--y:80%;--duration:11s;--delay:-5.1s"></i><i style="--x:58%;--y:12%;--duration:12s;--delay:-6.8s"></i><i style="--x:95%;--y:35%;--duration:13s;--delay:-8.5s"></i><i style="--x:35%;--y:58%;--duration:14s;--delay:-10.2s"></i><i style="--x:72%;--y:81%;--duration:8s;--delay:-11.9s"></i><i style="--x:12%;--y:13%;--duration:9s;--delay:-13.6s"></i><i style="--x:49%;--y:36%;--duration:10s;--delay:-15.3s"></i><i style="--x:86%;--y:59%;--duration:11s;--delay:-17.0s"></i><i style="--x:26%;--y:82%;--duration:12s;--delay:-18.7s"></i><i style="--x:63%;--y:14%;--duration:13s;--delay:-20.4s"></i><i style="--x:3%;--y:37%;--duration:14s;--delay:-22.1s"></i><i style="--x:40%;--y:60%;--duration:8s;--delay:-23.8s"></i><i style="--x:77%;--y:83%;--duration:9s;--delay:-25.5s"></i><i style="--x:17%;--y:15%;--duration:10s;--delay:-27.2s"></i><i style="--x:54%;--y:38%;--duration:11s;--delay:-28.9s"></i><i style="--x:91%;--y:61%;--duration:12s;--delay:-30.6s"></i><i style="--x:31%;--y:84%;--duration:13s;--delay:-32.3s"></i><i style="--x:68%;--y:16%;--duration:14s;--delay:-34.0s"></i><i style="--x:8%;--y:39%;--duration:8s;--delay:-35.7s"></i><i style="--x:45%;--y:62%;--duration:9s;--delay:-37.4s"></i><i style="--x:82%;--y:85%;--duration:10s;--delay:-39.1s"></i></div><div class="ambient-scene ambient-meteor"><i style="--x:35%;--y:5%;--duration:12s;--delay:-0s"></i><i style="--x:48%;--y:16%;--duration:15s;--delay:-4s"></i><i style="--x:61%;--y:27%;--duration:18s;--delay:-8s"></i><i style="--x:74%;--y:38%;--duration:21s;--delay:-12s"></i><i style="--x:87%;--y:49%;--duration:24s;--delay:-16s"></i></div></div>
+<div class="shell">
+  <div class="top">
+    <button class="back" id="close"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>返回播客</button>
+    <div class="brand"><b>酷狗概念版</b><span>NOW PLAYING</span></div>
+    <button class="look" id="look-open" aria-haspopup="dialog">播放外观<b id="look-name">极光漫游</b></button>
+    <div class="meta"><span class="dot"></span>播客</div>
+  </div>
+
+  <div class="main">
+    <div class="left">
+      <div class="art" id="art">
+        <div class="disc"></div>
+        <div class="cover" id="cover"><div class="ph"><svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 0 1 4 4v4a4 4 0 0 1-8 0V7a4 4 0 0 1 4-4z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></svg></div></div>
+      </div>
+      <div class="headline">
+        <div class="eyebrow"><i></i>YOUR PODCAST<i></i></div>
+        <h1 id="title">正在载入…</h1>
+        <p id="sub"></p>
+      </div>
+    </div>
+
+    <div class="right" id="right">
+      <div class="sec"><span>正在播放</span><span class="waves"><i></i><i></i><i></i><i></i></span></div>
+      <div class="body"><b id="showName">播客</b><br><span id="epInfo"></span></div>
+      <div class="kv">
+        <span>节目</span><div id="kvShow">—</div>
+        <span>单集</span><div id="kvEp">—</div>
+        <span>时长</span><div id="kvDur">—</div>
+      </div>
+      <p class="hint">播客没有歌词，这里是本集的信息与进度。</p>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="timeline">
+      <span id="cur">00:00</span>
+      <div class="bar" id="bar"><div class="rail"></div><div class="fill" id="fill"></div><div class="knob" id="knob"></div><input type="range" id="range" min="0" max="1" step="0.1" value="0" aria-label="播放进度"></div>
+      <span id="dur">00:00</span>
+    </div>
+    <div class="controls">
+      <div class="tools">
+        <button id="shuffle" aria-label="随机播放" disabled><svg viewBox="0 0 24 24"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
+      </div>
+      <div class="center">
+        <button id="prev" aria-label="上一集"><svg viewBox="0 0 24 24"><path d="M18 6l-8 6 8 6zM6 6v12"/></svg></button>
+        <button class="play" id="toggle" aria-label="播放"><svg viewBox="0 0 24 24"><path d="M8 5l12 7-12 7z"/></svg></button>
+        <button id="next" aria-label="下一集"><svg viewBox="0 0 24 24"><path d="M6 6l8 6-8 6zM18 6v12"/></svg></button>
+      </div>
+      <div class="side">
+        <span class="q">PODCAST</span>
+        <svg viewBox="0 0 24 24" style="width:17px;height:17px"><path d="M11 5L6 9H3v6h3l5 4zM16 9a4 4 0 0 1 0 6"/></svg>
+        <input class="vol" id="vol" type="range" min="0" max="100" value="80" aria-label="音量">
+      </div>
+    </div>
+    <div class="footnote">酷狗概念版 · PODCAST</div>
+  </div>
+</div>
+<dialog class="look-dialog" id="look-dialog" aria-labelledby="look-title">
+  <div class="look-head"><h2 id="look-title">播放外观</h2><button id="look-close" aria-label="关闭播放外观"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+  <p class="look-note">切换即时预览，设置自动保存。</p>
+  <div class="look-grid">
+    <button class="look-card" data-background="none" aria-pressed="false"><span class="bg-thumb thumb-none"></span><strong>静态背景</strong><small>关闭动态，专注聆听</small></button>
+    <button class="look-card" data-background="aurora" aria-pressed="true"><span class="bg-thumb thumb-aurora"></span><strong>极光漫游</strong><small>松石与紫色的缓慢流光</small></button>
+    <button class="look-card" data-background="nebula" aria-pressed="false"><span class="bg-thumb thumb-nebula"></span><strong>星云呼吸</strong><small>柔和色团，缓慢交融</small></button>
+    <button class="look-card" data-background="ripple" aria-pressed="false"><span class="bg-thumb thumb-ripple"></span><strong>月下涟漪</strong><small>一圈圈散开的水波</small></button>
+    <button class="look-card" data-background="firefly" aria-pressed="false"><span class="bg-thumb thumb-firefly"></span><strong>林间萤火</strong><small>微光漂浮，温暖安静</small></button>
+    <button class="look-card" data-background="meteor" aria-pressed="false"><span class="bg-thumb thumb-meteor"></span><strong>流星夜空</strong><small>疏星与偶尔划过的流星</small></button>
+  </div>
+  <div class="look-foot"><span>酷狗概念版 · PODCAST</span><button class="look-done" id="look-done">完成</button></div>
+</dialog>
+<script src="pod-player.js?v=0.5.19"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+.playlist-grid .playlist-card > .art {
+  aspect-ratio: 1;
+  height: auto;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+}
+.playlist-grid .playlist-card > .art > img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.playlist-grid .playlist-card > .art > .art-word {
+  padding: 20px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.playlist-grid .playlist-card > .art > svg {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+}
+.playlist-grid.list-mode .playlist-card > .art {
+  width: 110px;
+  height: 110px;
+}

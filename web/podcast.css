@@ -1,0 +1,101 @@
+/* 播客：精选卡片、节目详情、单集播放条（与收音机同页，卡片风格一致） */
+.pod-page{display:flex;flex-direction:column;gap:18px;max-width:1000px}
+.pod-block{--pod-mono:ui-monospace,"Cascadia Mono","SF Mono",Menlo,Consolas,monospace;display:flex;flex-direction:column;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px 18px}
+.pod-block *{box-sizing:border-box}
+.pod-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.pod-title{display:flex;align-items:center;gap:11px;min-width:0}
+.pod-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:17px;background:linear-gradient(145deg,#3a7bdc,#1f55a8);color:#fff;box-shadow:0 10px 20px -14px #1f55a8cc;flex-shrink:0}
+.pod-title h2{margin:0;font-size:15px;font-weight:650;letter-spacing:.01em}
+.pod-title p{margin:2px 0 0;font-size:11px;color:var(--muted)}
+.pod-search{margin-left:auto;display:flex;align-items:center;gap:8px}
+.pod-search label{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--field);border-radius:9px;padding:0 11px;color:var(--muted);min-width:250px}
+.pod-search label svg{width:14px;height:14px;flex-shrink:0}
+.pod-search input{border:0;background:transparent;outline:none;color:var(--text);font-size:12px;padding:8px 0;width:100%;min-width:0}
+.pod-search input:focus{outline:none}
+.pod-hint{font-size:11px;color:var(--muted)}
+.pod-empty{padding:22px 4px;font-size:12px;color:var(--muted);text-align:center}
+
+.pod-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.pod-card{display:flex;align-items:center;gap:10px;text-align:left;padding:9px;border-radius:12px;border:1px solid var(--line);background:var(--field);transition:.15s;min-width:0;cursor:pointer}
+.pod-card:hover{border-color:color-mix(in srgb,var(--blue) 32%,var(--line));background:var(--surface)}
+.pod-art{width:42px;height:42px;flex-shrink:0;border-radius:9px;overflow:hidden;background:var(--surface);display:grid;place-items:center;color:var(--muted)}
+.pod-art img{width:100%;height:100%;object-fit:cover;display:block}
+.pod-info{display:flex;flex-direction:column;min-width:0;gap:2px}
+.pod-info b{font-size:12px;font-weight:600;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod-info small{font-size:10px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod-go{display:none}
+
+.pod-bar{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:13px;border:1px solid color-mix(in srgb,var(--blue) 26%,var(--line));background:color-mix(in srgb,var(--blue) 7%,var(--surface))}
+.pod-bar-art{width:46px;height:46px;border-radius:10px;overflow:hidden;background:var(--surface);display:grid;place-items:center;flex-shrink:0;font-size:18px}
+.pod-bar-art img{width:100%;height:100%;object-fit:cover;display:block}
+.pod-bar-main{flex:1;min-width:0}
+.pod-bar-title{font-size:12.5px;font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod-bar-sub{font-size:10.5px;color:var(--muted);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod-bar-track{height:4px;border-radius:4px;background:color-mix(in srgb,var(--blue) 18%,var(--line));margin-top:7px;overflow:hidden;cursor:pointer}
+.pod-bar-track i{display:block;height:100%;width:0;background:var(--blue);border-radius:4px;transition:width .25s linear}
+.pod-bar-time{font-family:var(--pod-mono);font-size:10.5px;color:var(--muted);white-space:nowrap}
+.pod-bar-btn{border:1px solid var(--line);background:var(--surface);border-radius:9px;padding:6px 10px;font-size:11px;color:var(--text);cursor:pointer;transition:.15s;white-space:nowrap;font-family:var(--pod-mono)}
+.pod-bar-btn:hover{border-color:color-mix(in srgb,var(--blue) 40%,var(--line))}
+.pod-bar-btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.pod-bar-btn.primary svg{width:14px;height:14px}
+.pod-bar-btn.ghost{border-color:transparent;background:transparent;color:var(--muted);font-size:14px;padding:4px 8px}
+.pod-bar-btn.ghost:hover{color:var(--text)}
+
+.pod-detail-head{display:flex;align-items:flex-start;gap:14px}
+.pod-detail-head .btn{flex-shrink:0}
+.pod-cover{width:84px;height:84px;border-radius:12px;object-fit:cover;flex-shrink:0;background:var(--field)}
+.pod-detail-copy{min-width:0}
+.pod-detail-copy h3{margin:0;font-size:15.5px;font-weight:650}
+.pod-detail-copy p{margin:3px 0 0;font-size:11px;color:var(--muted)}
+.pod-desc{max-width:780px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.pod-eps{display:flex;flex-direction:column;border-top:1px solid var(--line);margin-top:4px;max-height:520px;overflow:auto}
+.pod-ep{display:flex;align-items:center;gap:11px;padding:10px 6px;border:0;border-bottom:1px solid var(--line);text-align:left;background:none;width:100%;cursor:pointer;transition:.15s;user-select:none}
+.pod-ep:hover{background:var(--field)}
+.pod-ep.active{background:color-mix(in srgb,var(--blue) 8%,transparent)}
+.pod-ep-no{font-family:var(--pod-mono);font-size:10px;color:var(--muted);width:22px;flex-shrink:0}
+.pod-ep-main{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.pod-ep-main b{font-size:12.5px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod-ep-main small{font-size:10.5px;color:var(--muted);font-family:var(--pod-mono)}
+.pod-ep-act{color:var(--blue);display:flex;align-items:center;flex-shrink:0}
+.pod-ep-act svg{width:15px;height:15px}
+.pod-eq{display:flex;gap:2px;align-items:flex-end;height:12px}
+.pod-eq b{width:2px;height:100%;background:var(--blue);border-radius:1px;animation:podEq .9s ease-in-out infinite;transform-origin:bottom}
+.pod-eq b:nth-child(2){animation-delay:.25s}
+.pod-eq b:nth-child(3){animation-delay:.5s}
+@keyframes podEq{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+
+@media (max-width:1180px){.pod-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1023px){
+  .pod-search{width:100%;margin-left:0}
+  .pod-search label{min-width:0;flex:1}
+}
+@media (max-width:640px){
+  .pod-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pod-bar{flex-wrap:wrap}
+  .pod-bar-time{order:5}
+  .pod-bar-btn[data-pod-seek]{display:none}
+  .pod-cover{width:64px;height:64px}
+}
+@media (max-width:480px){
+  .pod-grid{grid-template-columns:minmax(0,1fr)}
+  .pod-card{padding:8px}
+  .pod-ep{padding:10px 2px}
+}
+
+body[data-page=mypod] #floating-lyrics-toggle{display:none}
+
+/* —— 我的播客：订阅管理 —— */
+.pod-card{position:relative}
+.pod-sub-title{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.3px;margin:4px 0 10px}
+.pod-sub-title:not(:first-child){margin-top:20px}
+.pod-remove{position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--text) 55%,transparent);color:var(--bg,#fff);font-size:10px;line-height:1;opacity:0;transition:opacity .15s,background .15s;cursor:pointer;z-index:2}
+.pod-card .pod-remove{opacity:.5}
+.pod-card:hover .pod-remove{opacity:1}
+.pod-remove:hover{background:#e5484d}
+.pod-add{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--blue);color:#fff;font-size:13px;font-weight:700;line-height:1;cursor:pointer;z-index:2}
+.pod-rss{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0 0 18px;display:flex;flex-direction:column;gap:9px}
+.pod-rss>label{font-size:12px;color:var(--muted)}
+.pod-rss-row{display:flex;gap:9px}
+.pod-rss-row input{flex:1;min-width:0;background:var(--field);border:1px solid var(--line);border-radius:8px;padding:9px 12px;color:var(--text);font-size:12px;outline:none}
+.pod-rss-row input:focus{border-color:var(--blue)}
+.pod-rss .pod-hint{font-size:11px;color:var(--muted);line-height:1.7;margin:0}

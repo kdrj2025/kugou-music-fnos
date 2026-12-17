@@ -1,0 +1,7 @@
+node_modules/
+server/bin/
+tmp/
+*.log
+.DS_Store
+._*
+node_modules

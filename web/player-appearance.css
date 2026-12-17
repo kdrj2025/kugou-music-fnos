@@ -1,0 +1,132 @@
+/* Each grapheme fills in place, including lines that wrap. */
+.lyric-char { white-space: pre-wrap; }
+.lyric-line.active .lyric-char {
+  background: linear-gradient(to right, var(--accent) var(--lyric-fill, 0%), var(--lyric-pending, #829397) var(--lyric-fill, 0%));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.lyric-line.past .lyric-char { color: var(--accent); opacity: .7; }
+[data-template="paper"] .lyric-line { --lyric-pending: #a3aaa6; }
+[data-template="vinyl"] .lyric-line { --lyric-pending: #89806c; }
+[data-template="stage"] .lyric-line { --lyric-pending: #a193c9; }
+
+/* Keep the playing page visible while adjusting its appearance. */
+.background-dialog {
+  position: fixed;
+  inset: 20px 20px auto auto;
+  margin: 0;
+  width: min(440px, calc(100vw - 40px));
+  max-height: calc(100dvh - 40px);
+  padding: 22px;
+  background: color-mix(in srgb, var(--bg) 64%, transparent);
+  backdrop-filter: blur(6px) saturate(115%);
+  -webkit-backdrop-filter: blur(6px) saturate(115%);
+  border-color: color-mix(in srgb, var(--text) 18%, transparent);
+  box-shadow: 0 18px 60px #0003, inset 0 1px 0 #ffffff12;
+}
+
+.background-dialog::backdrop {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.background-dialog .layout-options {
+  background: color-mix(in srgb, var(--bg) 22%, transparent);
+  backdrop-filter: none;
+}
+
+.background-dialog .layout-options button { padding: 10px; }
+.background-dialog .bg-thumb { height: 60px; }
+.background-dialog .background-options { gap: 10px; }
+.background-dialog .background-choice small {
+  display: block;
+  margin: 4px 7px 0;
+  line-height: 1.5;
+}
+.background-dialog .template-description { margin-bottom: 14px; }
+.background-dialog .background-footer { margin-top: 16px; }
+
+.idle-setting {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  cursor: pointer;
+}
+.idle-setting > span { flex: 1; }
+.idle-setting strong { display: block; font-size: 12px; font-weight: 550; }
+.idle-setting small { display: block; margin-top: 5px; font-size: 10px; color: var(--muted); }
+.idle-setting input { width: 18px; height: 18px; accent-color: var(--accent); cursor: pointer; }
+
+/* Apply to descendants too: lyrics buttons and range inputs set their own cursor. */
+body.player-idle,
+body.player-idle *,
+body.player-idle *::before,
+body.player-idle *::after { cursor: none !important; }
+
+/* Individual groups leave the viewport; the content layout stays unchanged. */
+.idle-control {
+  translate: 0 0;
+  /* Wake immediately so the first click cannot miss a moving button. */
+  transition: none;
+}
+body.player-idle .idle-control {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: translate 1.2s cubic-bezier(.4,0,.2,1), opacity 1.2s ease, visibility 0s 1.2s;
+}
+/* Edge controls slide away; information around the cover and lyrics fades in place. */
+body.player-idle .topbar { translate: 0 -100vh; }
+body.player-idle .transport-row,
+body.player-idle .footer-note { translate: 0 100vh; }
+body.player-idle .transport {
+  background: transparent !important;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-color: transparent;
+  box-shadow: none;
+  pointer-events: none;
+}
+/* Dock only during idle; normal controls keep their original layout. */
+body.player-idle .progress {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  height: 24px;
+  z-index: 6;
+  pointer-events: auto;
+  animation: dock-progress 1.2s cubic-bezier(.4,0,.2,1) both;
+}
+body.player-idle .progress span { position: absolute; bottom: 12px; }
+body.player-idle #elapsed { left: 18px; }
+body.player-idle #duration { right: 18px; }
+body.player-idle.hide-idle-progress .progress {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 1.2s ease, visibility 0s 1.2s;
+}
+.idle-setting:has(input:disabled) { opacity: .5; cursor: default; }
+@keyframes dock-progress {
+  from { translate: 0 var(--progress-home-offset, 0); }
+  to { translate: 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .idle-control, body.player-idle .idle-control, body.player-idle .progress { transition: none; animation: none; }
+}
+
+@media (max-width: 600px) {
+  .background-dialog {
+    inset: auto 12px 12px;
+    width: auto;
+    max-height: 70dvh;
+    padding: 18px;
+  }
+}
