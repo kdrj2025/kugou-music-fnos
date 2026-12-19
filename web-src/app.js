@@ -3408,11 +3408,11 @@ ${Re(e.artist)}`;
       )(),
       rgAudio=new Audio();
   rgAudio.preload="none",rgAudio.volume=rgVol;
-  var rgSpec=null,rgSpecRaf=0,rgBarVal=new Array(24).fill(0),playerChromeRadio=!1;
+  var rgSpec=null,rgSpecRaf=0,rgBarVal=new Array(24).fill(0),rgBarEls=[],rgBarsEls=[],playerChromeRadio=!1;
   function rgBarsStop(){
-    rgSpecRaf&&cancelAnimationFrame(rgSpecRaf),rgSpecRaf=0,rgBarVal.fill(0),
+    rgSpecRaf&&cancelAnimationFrame(rgSpecRaf),rgSpecRaf=0,rgBarVal.fill(0),rgBarEls=[],rgBarsEls=[],
     document.querySelectorAll(".rx-bars i").forEach(e=>{
-      e.style.height="",e.style.opacity=""
+      e.style.transform="",e.style.opacity=""
     }
     ),document.querySelectorAll(".rx-bars").forEach(e=>e.classList.remove("live"))
   }
@@ -3422,16 +3422,17 @@ ${Re(e.artist)}`;
       rgBarsStop();
       return
     }
-    let e=document.querySelectorAll(".rx-bars i"),
+    rgBarEls[0]&&rgBarEls[0].isConnected||(rgBarEls=[...document.querySelectorAll(".rx-bars i")],rgBarsEls=[...document.querySelectorAll(".rx-bars")]);
+    let e=rgBarEls,
         t=e.length&&rgSpec?rgSpec.sample(rgAudio):null;
     e.length&&(e.forEach((r,i)=>{
       let n=Math.round(Math.pow(i/(e.length-1),1.3)*40),a=0;
-      t&&(a=Math.max(t[n]||0,(t[n+1]||0)*.72,(t[n-1]||0)*.5)),
-      rgBarVal[i]=Math.max(a,(rgBarVal[i]||0)*.78),
-      r.style.height=(16+Math.min(1,a*1.2)*84).toFixed(1)+"%",
-      r.style.opacity=(.3+Math.min(1,a*1.5)*.7).toFixed(2)
+      t&&(a=Math.max(t[n]||0,(t[n+1]||0)*.72,(t[n-1]||0)*.5));
+      let s=rgBarVal[i]=Math.max(a,(rgBarVal[i]||0)*.78);
+      r.style.transform="scaleY("+((16+Math.min(1,s*1.2)*84)/100).toFixed(3)+")",
+      r.style.opacity=(.3+Math.min(1,s*1.5)*.7).toFixed(2)
     }
-    ),document.querySelectorAll(".rx-bars").forEach(r=>r.classList.add("live"))),
+    ),rgBarsEls.forEach(r=>r.classList.add("live"))),
     rgSpecRaf=requestAnimationFrame(rgBarsTick)
   }
   function rgBarsStart(){
@@ -3453,7 +3454,9 @@ ${Re(e.artist)}`;
   }
 
   rgAudio.addEventListener("playing",()=>{
-    clearTimeout(rgTimer),rgState="playing",rgRender(),rgBarsStart()
+    clearTimeout(rgTimer);
+    let e=rgState==="playing";
+    rgState="playing",rgRender(e),rgBarsStart()
   }
   ),rgAudio.addEventListener("pause",()=>{
     rgBarsStop(),rgState==="playing"&&(rgState="paused",rgRender())
@@ -3535,13 +3538,25 @@ ${Re(e.artist)}`;
     }
     )
   }
-  function rgRender(){
-    O==="webradio"&&I(),rgState==="playing"&&!rgSpecRaf&&(rgSpecRaf=requestAnimationFrame(rgBarsTick)),rgSyncPlayer()
+  var rgView="";
+  function rgViewKey(){
+    return rgState+"|"+(rgNow&&rgNow.id)+"|"+rgTab+"|"+rgStations.length+"|"+rgResults.length+"|"+rgBusy+"|"+rgNotice+"|"+rgError
+  }
+  function rgRender(e){
+    e&&rgView===rgViewKey()||(rgView=rgViewKey(),O==="webradio"&&I()),rgState==="playing"&&!rgSpecRaf&&(rgSpecRaf=requestAnimationFrame(rgBarsTick)),rgSyncPlayer()
   }
   function rgClock(){
     let e=new Date();
     return String(e.getHours()).padStart(2,"0")+":"+String(e.getMinutes()).padStart(2,"0")
   }
+  setInterval(()=>{
+    let e=document.querySelector(".rx-clock");
+    if(e){
+      let t=rgClock();
+      e.textContent!==t&&(e.textContent=t)
+    }
+  }
+  ,10000);
   function rgProxy(e){
     return $t+"/api/radio/stream?url="+encodeURIComponent(e)
   }
@@ -3611,7 +3626,7 @@ ${Re(e.artist)}`;
     i&&i.catch(()=>{
       
     }
-    ),rgRender()
+    ),rgRender(!0)
   }
   function rgToggle(){
     if(!rgNow){

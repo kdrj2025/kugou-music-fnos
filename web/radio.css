@@ -69,9 +69,9 @@
 .rx-lcd-bottom{position:relative;z-index:1;margin-top:4px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
 .rx-freq{font-family:var(--rx-mono);font-size:9px;letter-spacing:.14em;color:#d9cba4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rx-bars{display:flex;align-items:flex-end;gap:2px;min-width:92px;height:18px;flex-shrink:0}
-.rx-bars i{flex:1 1 0;min-width:2px;border-radius:999px;background:#d8e5bdcc;height:16%;opacity:.4;transition:height .07s linear,opacity .12s linear}
+.rx-bars i{flex:1 1 0;min-width:2px;border-radius:999px;background:#d8e5bdcc;height:100%;transform-origin:bottom;transform:scaleY(.16);opacity:.4}
 .rx-bars.on i{background:#e2efc4;box-shadow:0 0 6px #d8e5bd5c}
-.rx-bars.live i{will-change:height,opacity}
+.rx-bars.live i{will-change:transform,opacity}
 @keyframes rxBlink{0%,100%{opacity:.35}50%{opacity:1}}
 @keyframes rxPulse{0%,100%{opacity:.7}50%{opacity:1}}
 @keyframes rxDot{0%,100%{opacity:.2;transform:translateY(0)}40%{opacity:1;transform:translateY(-1px)}}
