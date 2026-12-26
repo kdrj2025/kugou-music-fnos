@@ -354,8 +354,8 @@ function createApp(options = {}) {
       res.status(400).json({ error: { message: error.message || '解析失败' } });
     }
   });
-  route('get', '/radio/stream', async (req, res) => {
-    const target = String(req.query.url || '');
+  /* —— 直播流转发（普通流与 HLS 分片共用）—— */
+  async function pipeRemote(req, res, target) {
     let parsed;
     try {
       parsed = new URL(target);
@@ -413,6 +413,90 @@ function createApp(options = {}) {
     } catch {
       if (!res.destroyed) res.destroy();
     }
+  }
+  /* —— HLS：播放列表改写 + 分片转发 ——
+     hls.js 只认同源地址，这里把 m3u8 里的相对/绝对地址改写成走本应用代理 */
+  function rewritePlaylist(text, baseUrl) {
+    let master = false;
+    const body = String(text || '')
+      .split(/\r?\n/)
+      .map((line) => {
+        if (/^#EXT-X-STREAM-INF/i.test(line)) master = true;
+        if (/^#/.test(line)) {
+          return line.replace(/URI="([^"]+)"/g, (all, uri) => {
+            let abs = uri;
+            try {
+              abs = new URL(uri, baseUrl).toString();
+            } catch {
+              /* keep */
+            }
+            return `URI="${PREFIX}/api/radio/hls/seg?url=${encodeURIComponent(abs)}"`;
+          });
+        }
+        const value = line.trim();
+        if (!value) return line;
+        let abs = value;
+        try {
+          abs = new URL(value, baseUrl).toString();
+        } catch {
+          return line;
+        }
+        const kind = master ? 'playlist' : 'seg';
+        return `${PREFIX}/api/radio/hls/${kind}?url=${encodeURIComponent(abs)}`;
+      })
+      .join('\n');
+    return { master, body };
+  }
+  route('get', '/radio/hls/playlist', async (req, res) => {
+    const target = String(req.query.url || '');
+    try {
+      const response = await fetch(target, {
+        headers: { 'User-Agent': `Mozilla/5.0 (compatible; kugou-music-fnos/${VERSION}; +fnOS)`, Accept: '*/*' },
+        redirect: 'follow',
+        signal: AbortSignal.timeout(12000),
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const text = (await response.text()).slice(0, 300000);
+      const { body } = rewritePlaylist(text, response.url || target);
+      res.setHeader('content-type', 'application/vnd.apple.mpegurl');
+      res.setHeader('cache-control', 'no-store');
+      res.send(body);
+    } catch (error) {
+      if (!res.headersSent) res.status(502).json({ error: { message: `播放列表读取失败：${error.message}` } });
+    }
+  });
+  route('get', '/radio/hls/seg', async (req, res) => {
+    await pipeRemote(req, res, String(req.query.url || ''));
+  });
+  route('get', '/radio/catalog', async (req, res) => {
+    res.json(radio.catalog({
+      group: req.query.group,
+      q: req.query.q,
+      offset: req.query.offset,
+      limit: req.query.limit,
+    }));
+  });
+  route('get', '/radio/check', async (req, res) => {
+    const url = String(req.query.url || '');
+    if (!/^https?:\/\//i.test(url)) {
+      res.status(400).json({ ok: false, detail: '地址无效' });
+      return;
+    }
+    try {
+      res.json(await radio.check(url));
+    } catch (error) {
+      res.json({ ok: false, detail: error?.message || '检测失败' });
+    }
+  });
+  route('get', '/radio/china', async (req, res) => {
+    try {
+      res.json(await radio.china({ limit: req.query.limit }));
+    } catch (error) {
+      res.json({ stations: [], source: 'cnr', notice: '国内台列表暂时取不到，稍后再试。' });
+    }
+  });
+  route('get', '/radio/stream', async (req, res) => {
+    await pipeRemote(req, res, String(req.query.url || ''));
   });
   /* —— 播客 —— */
   route('get', '/podcast/featured', async (req, res) => {

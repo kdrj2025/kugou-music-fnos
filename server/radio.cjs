@@ -18,17 +18,11 @@ const UA = `kugou-music-fnos/${VERSION} (+fnOS app; radio client)`;
 const TTL_MS = 5 * 60 * 1000;
 const cache = new Map();
 
+// 默认预置台只放实测能出声的（央广官方流 + Radio Paradise），
+// 更多频道走「国内电台」标签（央广网官方频道表）和「公共目录」
 const FEATURED = [
-  { name: 'CNR-1 中国之声', url: 'https://lhttp.qtfm.cn/live/15318317/64k.mp3', country: '中国', tags: ['新闻', '谈话'], bitrate: 64, codec: 'MP3' },
-  { name: '清晨音乐台', url: 'https://lhttp.qingting.fm/live/4915/64k.mp3', country: '中国', tags: ['轻音乐'], bitrate: 64, codec: 'MP3' },
-  { name: '怀集音乐之声', url: 'https://lhttp.qingting.fm/live/4804/64k.mp3', country: '中国', tags: ['音乐'], bitrate: 64, codec: 'MP3' },
-  { name: '两广之声音乐台', url: 'https://lhttp.qtfm.cn/live/20500149/64k.mp3', country: '中国', tags: ['音乐', '粤语'], bitrate: 64, codec: 'MP3' },
-  { name: '50首经典古典音乐', url: 'https://lhttp-hw.qtfm.cn/live/5022308/64k.mp3', country: '中国', tags: ['古典'], bitrate: 64, codec: 'MP3' },
-  { name: '江苏经典流行音乐广播', url: 'https://lhttp.qtfm.cn/live/4938/64k.mp3', country: '中国', tags: ['流行'], bitrate: 64, codec: 'MP3' },
-  { name: '上海动感 101', url: 'https://lhttp.qingting.fm/live/274/64k.mp3', country: '中国', tags: ['流行', '舞曲'], bitrate: 64, codec: 'MP3' },
-  { name: '北京交通广播', url: 'https://lhttp.qingting.fm/live/336/64k.mp3', country: '中国', tags: ['交通', '谈话'], bitrate: 64, codec: 'MP3' },
-  { name: 'Fm891 线上音乐台', url: 'https://lhttp.qtfm.cn/live/20500215/64k.mp3', country: '中国', tags: ['音乐'], bitrate: 64, codec: 'MP3' },
-  { name: 'SomaFM Groove Salad', url: 'https://ice1.somafm.com/groovesalad-128-mp3', country: '美国', tags: ['氛围'], bitrate: 128, codec: 'MP3', favicon: 'https://somafm.com/img3/groovesalad-400.jpg' },
+  { name: '中国之声', url: 'http://ngcdn001.cnr.cn/live/zgzs/index.m3u8', country: '中国', tags: ['新闻', '央广'], codec: 'HLS' },
+  { name: '经济之声', url: 'http://ngcdn002.cnr.cn/live/jjzs/index.m3u8', country: '中国', tags: ['财经', '央广'], codec: 'HLS' },
   { name: 'Radio Paradise', url: 'https://stream.radioparadise.com/mp3-128', country: '美国', tags: ['综合'], bitrate: 128, codec: 'MP3' },
 ];
 
@@ -91,6 +85,9 @@ function publicView(station) {
   };
 }
 
+// 早期版本预置的第三方直播流（qtfm / qingting）源站已大面积失效，留着只会占着预置键
+const DEAD_FEATURED = /qtfm\.cn|qingting\.fm/i;
+
 function listStations(userId) {
   const all = readAll();
   const key = String(userId);
@@ -100,6 +97,12 @@ function listStations(userId) {
       id: 'st-' + crypto.createHash('sha1').update(key + s.url + i).digest('hex').slice(0, 10),
       source: 'featured',
     }));
+    writeAll(all);
+  }
+  // 只清理我们自己预置的失效台，用户手动添加的一律保留
+  const kept = all[key].filter((s) => !(s.source === 'featured' && DEAD_FEATURED.test(String(s.url || ''))));
+  if (kept.length !== all[key].length) {
+    all[key] = kept;
     writeAll(all);
   }
   return all[key].map(publicView);
@@ -217,17 +220,96 @@ function parsePlaylistBody(text, baseUrl) {
   return out;
 }
 
+/* —— 单源可用性检测：在 NAS 本机网络下测，判断这个台在用户自己家能不能出声 —— */
+// 只读响应开头几 KB：直播流会一直往下推，读满会卡住
+async function readHead(response, max = 8192) {
+  const reader = response.body.getReader();
+  const chunks = [];
+  let total = 0;
+  while (total < max) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    chunks.push(Buffer.from(value));
+    total += value.length;
+  }
+  try {
+    await reader.cancel();
+  } catch {
+    /* 服务端直接断开时忽略 */
+  }
+  return Buffer.concat(chunks).subarray(0, max);
+}
+
+const PROBE_HEADERS = { 'User-Agent': UA, Accept: '*/*', 'Icy-MetaData': '1' };
+
+async function probeOnce(url, timeout) {
+  const res = await fetch(url, {
+    headers: PROBE_HEADERS,
+    redirect: 'follow',
+    signal: AbortSignal.timeout(timeout),
+  });
+  if (!res.ok && res.status !== 206) throw new Error(`HTTP ${res.status}`);
+  const contentType = res.headers.get('content-type') || '';
+  const head = await readHead(res, 8192);
+  return { res, contentType, text: head.toString('utf8') };
+}
+
+function firstMediaLine(text) {
+  return text.split(/\r?\n/).map((l) => l.trim()).find((l) => l && !l.startsWith('#')) || '';
+}
+
+async function check(rawUrl, { timeout = 9000 } = {}) {
+  const url = normalizeHttpUrl(rawUrl);
+  if (!url) return { ok: false, detail: '地址无效' };
+  try {
+    let first;
+    try {
+      first = await probeOnce(url, timeout);
+    } catch (error) {
+      // CDN 偶发 5xx，重试一次再判，避免把能播的台误判成失效
+      if (!/^HTTP 5\d\d$/.test(error?.message || '')) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 900));
+      first = await probeOnce(url, timeout);
+    }
+    const isPlaylist = /^\s*#EXTM3U/.test(first.text) || /mpegurl/i.test(first.contentType);
+    if (!isPlaylist) return { ok: true, detail: first.contentType.split(';')[0] || 'stream' };
+
+    // HLS：主列表 → 子列表 → 第一个分片，三步都通才算真能播
+    let base = url;
+    let text = first.text;
+    const seen = new Set([url]);
+    for (let depth = 0; depth < 3; depth++) {
+      const line = firstMediaLine(text);
+      if (!line) return { ok: false, detail: '播放列表为空' };
+      const next = new URL(line, base).toString();
+      // 有的源在被限制时会返回一个指向自己的列表，无限循环
+      if (seen.has(next)) return { ok: false, detail: '播放列表循环（源可能失效或受限）' };
+      seen.add(next);
+      const step = await probeOnce(next, timeout);
+      const stillPlaylist = /^\s*#EXTM3U/.test(step.text) || /mpegurl/i.test(step.contentType);
+      if (!stillPlaylist) return { ok: true, detail: step.contentType.split(';')[0] || 'stream' };
+      base = next;
+      text = step.text;
+    }
+    return { ok: false, detail: '播放列表层级过深' };
+  } catch (error) {
+    const name = error?.name || '';
+    if (name === 'TimeoutError' || name === 'AbortError') return { ok: false, detail: '超时' };
+    if (name === 'TypeError') return { ok: false, detail: '连不上（域名或网络）' };
+    return { ok: false, detail: error?.message || '检测失败' };
+  }
+}
+
 async function resolveStream(inputUrl) {
   const url = normalizeHttpUrl(inputUrl);
   if (!url) throw new Error('流地址无效，需为 http(s) 链接');
-  if (!looksLikePlaylistUrl(url)) {
-    if (isHlsUrl(url)) throw new Error('该电台是 HLS 流，当前播放器不支持，请换台');
-    return url;
-  }
+  // HLS（m3u8）交给前端 hls.js 播放：服务端只做播放列表改写和分片转发
+  if (isHlsUrl(url)) return url;
+  if (!looksLikePlaylistUrl(url)) return url;
   const text = await fetchText(url);
   const candidates = parsePlaylistBody(text, url);
   if (!candidates.length) throw new Error('播放列表里没有可用的音频地址');
-  const pick = (list) => list.find((u) => !isHlsUrl(u) && !looksLikePlaylistUrl(u)) || list.find((u) => looksLikePlaylistUrl(u) && !isHlsUrl(u)) || '';
+  const pick = (list) => list.find((u) => !looksLikePlaylistUrl(u)) || list.find((u) => looksLikePlaylistUrl(u)) || '';
   let chosen = pick(candidates);
   if (!chosen && candidates[0] && candidates[0] !== url) {
     try {
@@ -237,11 +319,7 @@ async function resolveStream(inputUrl) {
       /* ignore */
     }
   }
-  if (!chosen) {
-    if (candidates.some(isHlsUrl)) throw new Error('该电台是 HLS 流，当前播放器不支持，请换台');
-    chosen = candidates[0];
-  }
-  if (isHlsUrl(chosen)) throw new Error('该电台是 HLS 流，当前播放器不支持，请换台');
+  if (!chosen) chosen = candidates[0];
   return chosen;
 }
 
@@ -289,8 +367,6 @@ function normalizeStation(station) {
 function playable(station) {
   const url = String(station.url_resolved || station.url || '');
   if (!/^https?:\/\//i.test(url)) return false;
-  if (isHlsUrl(url)) return false;
-  if (Number(station.hls) === 1) return false;
   return true;
 }
 
@@ -340,6 +416,109 @@ async function hot({ scope = 'hot', limit = 30, offset = 0 } = {}) {
   return remember(key, { stations, source: 'directory' });
 }
 
+/* —— 国内电台：央广网官方节目单 —— */
+// 央广网自己维护的频道地址表（含“高品质/流畅”两档），比第三方转载的列表可靠
+const CNR_STREAMS = 'https://www.cnr.cn/css2017/js/flash/streams.json';
+const CNR_FALLBACK = [
+  { name: '中国之声', url: 'http://ngcdn001.cnr.cn/live/zgzs/index.m3u8', tags: ['新闻'] },
+  { name: '经济之声', url: 'http://ngcdn002.cnr.cn/live/jjzs/index.m3u8', tags: ['财经'] },
+];
+
+async function china({ limit = 40 } = {}) {
+  const key = 'cnr';
+  const hit = cached(key);
+  if (hit) return hit;
+  let radios = [];
+  try {
+    const response = await fetch(CNR_STREAMS, {
+      headers: { 'User-Agent': UA, Accept: 'application/json' },
+      redirect: 'follow',
+      signal: AbortSignal.timeout(10000),
+    });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    radios = Array.isArray(data?.radios) ? data.radios : [];
+  } catch {
+    /* 走内置兜底 */
+  }
+  const stations = [];
+  const seen = new Set();
+  const push = (name, url, tags) => {
+    const u = normalizeHttpUrl(url);
+    if (!u || seen.has(u)) return;
+    seen.add(u);
+    stations.push({
+      id: 'cnr-' + crypto.createHash('sha1').update(u).digest('hex').slice(0, 10),
+      name: String(name).trim().slice(0, 40) || '央广频道',
+      url: u,
+      country: '中国',
+      tags: Array.isArray(tags) ? tags : [],
+      bitrate: 0,
+      codec: /m3u8/i.test(u) ? 'HLS' : '',
+      favicon: '',
+      homepage: 'https://www.cnr.cn/',
+      source: 'cnr',
+    });
+  };
+  for (const radio of radios) {
+    const streams = Array.isArray(radio?.streams) ? radio.streams : [];
+    // 优先“高品质”，没有再取“流畅”
+    const best = streams.find((s) => /高品质/.test(s?.streamName || '')) || streams[0];
+    if (best?.url) push(radio.channelName, best.url, ['央广']);
+  }
+  if (!stations.length) for (const s of CNR_FALLBACK) push(s.name, s.url, s.tags);
+  return remember(key, { stations: stations.slice(0, Math.max(1, Math.min(60, Number(limit) || 40))), source: 'cnr' });
+}
+
+/* —— 内置电台库：手工整理的直播流清单，按分组检索 —— */
+// 清单里的地址来自公开的电台流汇总，已剔除纯视频频道（音频播放器放不了）
+const CATALOG_FILE = path.join(__dirname, 'radio-catalog.json');
+let catalogCache = null;
+
+function loadCatalog() {
+  if (catalogCache) return catalogCache;
+  let rows = [];
+  try {
+    rows = JSON.parse(fs.readFileSync(CATALOG_FILE, 'utf8'));
+  } catch {
+    rows = [];
+  }
+  catalogCache = (Array.isArray(rows) ? rows : [])
+    .filter((r) => r && typeof r.url === 'string' && /^https?:\/\//i.test(r.url))
+    .map((r) => ({
+      id: 'cat-' + crypto.createHash('sha1').update(r.url).digest('hex').slice(0, 10),
+      name: String(r.name || '').trim().slice(0, 40) || '电台',
+      url: r.url,
+      country: '中国',
+      tags: [String(r.group || '其他')],
+      bitrate: 0,
+      codec: /\.m3u8(\?|$)/i.test(r.url) ? 'HLS' : '',
+      favicon: '',
+      homepage: '',
+      source: 'catalog',
+      group: String(r.group || '其他'),
+    }));
+  return catalogCache;
+}
+
+function catalog({ group, q, offset = 0, limit = 60 } = {}) {
+  const all = loadCatalog();
+  const kw = String(q || '').trim().toLowerCase();
+  const g = String(group || '').trim();
+  const hit = all.filter((s) => (!g || g === '全部' || s.group === g) && (!kw || s.name.toLowerCase().includes(kw)));
+  const start = Math.max(0, Number(offset) || 0);
+  const size = Math.max(1, Math.min(120, Number(limit) || 60));
+  const order = ['央广', '国际台', '香港', '台湾', '省市台', '海外', '电视伴音'];
+  const groups = ['全部', ...order.filter((name) => all.some((s) => s.group === name))];
+  return {
+    stations: hit.slice(start, start + size).map(publicView),
+    total: hit.length,
+    offset: start,
+    groups,
+    source: 'catalog',
+  };
+}
+
 module.exports = {
   featured: () => FEATURED.map((s) => publicView({ ...s, id: 'ft-' + crypto.createHash('sha1').update(s.url).digest('hex').slice(0, 10) })),
   listStations,
@@ -349,4 +528,7 @@ module.exports = {
   resolveStream,
   search,
   hot,
+  china,
+  catalog,
+  check,
 };

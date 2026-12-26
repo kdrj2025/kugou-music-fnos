@@ -1,6 +1,6 @@
 {
   "name": "kugou-music-fnos",
-  "version": "0.5.19",
+  "version": "0.5.22",
   "private": true,
   "description": "酷狗概念版 · 飞牛 fnOS 原生应用",
   "scripts": {

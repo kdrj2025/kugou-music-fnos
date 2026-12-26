@@ -145,6 +145,13 @@
 .rx-chip-btn:hover{color:var(--text)}
 .rx-chip-btn.active{background:var(--rx-wood);border-color:var(--rx-wood);color:#f8f0e3}
 .rx-results{display:flex;flex-direction:column;gap:2px;max-height:520px;overflow:auto}
+.rx-panel-tools{display:flex;gap:6px;margin-left:auto}
+.rx-ck{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;font-size:10px;line-height:1;margin-left:6px;vertical-align:1px}
+.rx-ck.ok{background:rgba(46,160,67,.16);color:#2ea043}
+.rx-ck.bad{background:rgba(248,81,73,.14);color:#f85149}
+.rx-result.is-bad .rr-name,.rx-result.is-bad .rr-meta{opacity:.5}
+.rx-pager{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;color:var(--muted);font-size:11px}
+.rx-pager>span{display:flex;gap:6px}
 .rx-result{display:flex;align-items:center;gap:11px;padding:9px 6px;border-bottom:1px solid var(--line)}
 .rx-result:last-child{border:0}
 .rx-result .rr-ico{width:34px;height:34px;border-radius:8px;background:var(--field);color:var(--muted);display:grid;place-items:center;flex-shrink:0;overflow:hidden;border:1px solid var(--line)}

@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" type="image/png" href="favicon.png?v=0.5.19">
+<link rel="icon" type="image/png" href="favicon.png?v=0.5.22">
 <title>酷狗概念版</title>
-<link rel="stylesheet" href="player-fonts.css?v=0.5.19">
-<link rel="stylesheet" href="floating-lyrics.css?v=0.5.19">
-<link rel="stylesheet" href="library-controls.css?v=0.5.19">
-<link rel="stylesheet" href="radio.css?v=0.5.19">
-<link rel="stylesheet" href="podcast.css?v=0.5.19">
+<link rel="stylesheet" href="player-fonts.css?v=0.5.22">
+<link rel="stylesheet" href="floating-lyrics.css?v=0.5.22">
+<link rel="stylesheet" href="library-controls.css?v=0.5.22">
+<link rel="stylesheet" href="radio.css?v=0.5.22">
+<link rel="stylesheet" href="podcast.css?v=0.5.22">
 <style>
 select,input[type="time"]{font:inherit;font-size:11px;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:7px;padding:8px 10px;color-scheme:light}html[data-theme="dark"] select,html[data-theme="dark"] input[type="time"]{color-scheme:dark}button:disabled{opacity:.45;cursor:not-allowed}.setting-row select{background:var(--field)}
 
@@ -164,7 +164,7 @@ body:not([data-page="recommend"]):not([data-page="playlists"]):not([data-page="r
 .player .heart.active{color:#df7086}
 .player .heart.active svg{fill:currentColor}
 .player .heart[hidden]{display:none}
-</style><link rel="stylesheet" href="playlist-covers.css?v=0.5.19"><link rel="stylesheet" href="seek-bar.css?v=0.5.19"></head>
+</style><link rel="stylesheet" href="playlist-covers.css?v=0.5.22"><link rel="stylesheet" href="seek-bar.css?v=0.5.22"></head>
 <body data-page="recommend">
 <svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true"><defs>
 <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13M9 8l11-2"/><ellipse cx="6" cy="18" rx="3" ry="3"/><ellipse cx="17" cy="16" rx="3" ry="3"/></symbol>
@@ -210,7 +210,7 @@ body:not([data-page="recommend"]):not([data-page="playlists"]):not([data-page="r
 </defs></svg>
 <div class="app">
 <aside class="sidebar" aria-label="主导航">
- <div class="brand"><div class="brand-mark"><img src="brand-a9k.png?v=0.5.19" alt="酷狗概念版" width="37" height="37"></div><div class="brand-copy"><div class="brand-name">酷狗概念版</div><div class="brand-sub">MUSIC FOR FNOS</div></div></div>
+ <div class="brand"><div class="brand-mark"><img src="brand-a9k.png?v=0.5.22" alt="酷狗概念版" width="37" height="37"></div><div class="brand-copy"><div class="brand-name">酷狗概念版</div><div class="brand-sub">MUSIC FOR FNOS</div></div></div>
  <button class="nav-item sidebar-toggle" id="sidebar-toggle" type="button" aria-label="折叠导航栏" aria-expanded="true"><svg><use href="#i-back"/></svg></button>
  <div class="nav-label">发现音乐</div>
  <button class="nav-item active" data-nav="recommend" aria-label="推荐"><svg><use href="#i-spark"/></svg><span>推荐</span></button>
@@ -260,5 +260,5 @@ body:not([data-page="recommend"]):not([data-page="playlists"]):not([data-page="r
 <dialog id="membership-dialog" aria-labelledby="membership-title"><div class="dialog-head"><h2 id="membership-title">会员状态</h2><button class="btn small" data-close-dialog="membership-dialog">关闭</button></div><div id="membership-body" class="dialog-body"></div><div class="dialog-foot"><button class="btn" data-action="membership-refresh">刷新会员状态</button></div></dialog><style>.membership-button{white-space:nowrap;color:var(--blue);border-color:#416cb633}.membership-button.member-active{background:#b38a1d14;color:#987017;border-color:#b38a1d40}.member-products{margin-top:15px}.member-summary{padding:15px;border-radius:10px;background:var(--field);line-height:2}#membership-dialog{width:min(480px,calc(100vw - 30px))}@media(max-width:480px){.membership-button{font-size:10px;padding:5px 7px}.top-actions{gap:5px}}</style><style>#open-new-tab{display:inline-flex;flex-shrink:0}.top-actions{flex-shrink:0}#open-new-tab:focus-visible{outline:2px solid var(--blue);outline-offset:2px}</style><dialog id="export-library-dialog" aria-labelledby="export-library-title"><div class="dialog-head"><h2 id="export-library-title">导出全部曲库</h2><button class="btn small" data-close-dialog="export-library-dialog">关闭</button></div><div id="export-library-body" class="dialog-body"></div></dialog><style>#export-library-dialog{width:min(720px,calc(100vw - 30px));max-height:calc(100dvh - 30px);overflow:auto}#export-library-body p{line-height:1.8;overflow-wrap:anywhere}#export-library-body details{margin-top:22px}#export-library-body summary{cursor:pointer}#export-library-body textarea{width:100%;height:240px;box-sizing:border-box;margin-top:12px;padding:12px;background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:8px;white-space:pre;overflow:auto;font-size:11px}.export-hash{font-size:11px}</style><dialog id="logs-dialog" aria-labelledby="logs-title"><div class="dialog-head"><h2 id="logs-title">应用日志</h2><button class="btn small" data-close-dialog="logs-dialog">关闭</button></div><div class="dialog-body"><p id="logs-timezone">每天 00:00 切割，保留最近 7 天。</p><div class="logs-controls"><label>日期 <select id="logs-date" aria-label="日志日期"></select></label><label>分类 <select id="logs-category" aria-label="日志分类"><option value="all">全部</option><option value="info">正常</option><option value="warn">错误</option><option value="error">报错</option></select></label><button class="btn small" id="logs-refresh">刷新</button><a class="btn small" id="logs-export" download>导出当天全部日志</a></div><p class="logs-help">正常：正常操作 · 错误：可恢复问题或请求失败 · 报错：异常和服务故障</p><p class="logs-help">仅显示当前用户和服务日志；导出包含当天全部分类。</p><div id="logs-status" role="status" aria-live="polite"></div><div id="logs-body"></div><button class="btn" id="logs-more" hidden>加载更早日志</button></div></dialog><style>
 #logs-dialog{width:min(880px,calc(100vw - 30px));max-height:calc(100dvh - 40px);overflow:auto}#logs-dialog .dialog-head{position:sticky;top:0;background:var(--surface);z-index:1}#logs-timezone,.logs-help,#logs-status{font-size:12px;color:var(--muted);line-height:1.8}.logs-controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:18px 0}.logs-controls label{display:flex;gap:8px;align-items:center;font-size:12px}.logs-controls select{background:var(--field);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:8px}.logs-controls a{text-decoration:none}.log-entry{padding:14px 16px;margin-top:10px;border:1px solid var(--line);border-left:3px solid var(--blue);border-radius:8px;background:var(--field)}.log-warn{border-left-color:#d89120}.log-error{border-left-color:#e15b64}.log-entry-head{display:flex;align-items:center;gap:12px;font-size:12px;flex-wrap:wrap}.log-entry time{color:var(--muted);font-variant-numeric:tabular-nums}.log-level{color:var(--blue)}.log-warn .log-level{color:#b87910}.log-error .log-level{color:#db4d57}.log-entry strong{overflow-wrap:anywhere}.log-entry details{margin-top:10px;font-size:11px;color:var(--muted)}.log-entry summary{cursor:pointer}.log-entry pre{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--text);line-height:1.7;max-height:260px;overflow:auto}#logs-more{margin-top:18px}#logs-more[hidden]{display:none}
 </style><style>.song-title .song-name{min-width:0;overflow:hidden;text-overflow:ellipsis}.vip-badge{flex-shrink:0;padding:1px 5px;border:1px solid #c99a3b66;border-radius:4px;background:#d5a33118;color:#ad7c16;font-size:9px;font-weight:700;line-height:1.45;letter-spacing:.2px}.vip-badge[hidden]{display:none}:root[data-theme=dark] .vip-badge{background:#d5a33122;color:#edc66b;border-color:#d5a33170}.mv-tag{flex-shrink:0;display:inline-flex;align-items:center;gap:2px;padding:0 4px;border:1px solid color-mix(in srgb,var(--blue) 35%,transparent);border-radius:4px;background:var(--blue-soft);color:var(--blue);font-size:9px;font-weight:700;line-height:1.5;letter-spacing:.2px;cursor:pointer}.mv-tag svg{width:10px;height:10px}.mv-tag:hover{background:color-mix(in srgb,var(--blue) 18%,var(--surface))}.song-title .mv-tag{margin-left:1px}.nav-tight .nav-item{font-size:12px;gap:9px}.nav-tight .nav-item svg{width:17px;height:17px}.nav-tight .sidebar-note{display:none}.nav-tight .storage-track,.nav-tight .storage .row.between{display:none}@media(max-width:600px){.player{height:auto;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:9px 13px calc(8px + env(safe-area-inset-bottom))}.player-left{width:auto;justify-self:auto;padding-right:8px}.player-main{width:100%;gap:4px}.player-tools{display:none}.player-controls{gap:30px}.player-progress{width:100%;font-size:8px;gap:7px}.player-cover{width:36px;height:36px}.player-song{font-size:12px}.player-artist{font-size:9px}.app{padding-bottom:124px}.detail-actions,.head-actions{flex-wrap:wrap}}
-</style><script src="app.js?v=0.5.19" data-version="0.5.19" defer></script>
+</style><script src="app.js?v=0.5.22" data-version="0.5.22" defer></script>
 </body></html>

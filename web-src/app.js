@@ -3540,7 +3540,7 @@ ${Re(e.artist)}`;
   }
   var rgView="";
   function rgViewKey(){
-    return rgState+"|"+(rgNow&&rgNow.id)+"|"+rgTab+"|"+rgStations.length+"|"+rgResults.length+"|"+rgBusy+"|"+rgNotice+"|"+rgError
+    return rgState+"|"+(rgNow&&rgNow.id)+"|"+rgTab+"|"+rgStations.length+"|"+rgResults.length+"|"+rgBusy+"|"+rgNotice+"|"+rgError+"|"+rgCat.length+"|"+rgCatBusy+"|"+rgCatGroup+"|"+rgCatOffset+"|"+rgCatTotal
   }
   function rgRender(e){
     e&&rgView===rgViewKey()||(rgView=rgViewKey(),O==="webradio"&&I()),rgState==="playing"&&!rgSpecRaf&&(rgSpecRaf=requestAnimationFrame(rgBarsTick)),rgSyncPlayer()
@@ -3560,8 +3560,115 @@ ${Re(e.artist)}`;
   function rgProxy(e){
     return $t+"/api/radio/stream?url="+encodeURIComponent(e)
   }
+  /* HLS（m3u8）电台：央广、各省台大多是这种流。hls.js 只认同源地址，
+     所以播放列表和分片都走本应用的 /api/radio/hls/* 代理（参考 RadioDroid / musicpod 的做法） */
+  var rgHls=null,rgCat=[],rgCatBusy=!1,rgCatDirty=null,rgCatGroup="全部",rgCatQuery="",rgCatOffset=0,rgCatTotal=0,rgCatGroups=[],rgCatPage=60,rgCatCheck={},rgCatChecking=!1,rgCatOnlyOk=!1;
+  // 检测结果记在浏览器本地，下次打开还是干净的列表
+  try{
+    rgCatCheck=JSON.parse(localStorage.getItem("kgm.radio.check")||"{}")||{}
+  }
+  catch{
+    rgCatCheck={}
+  }
+  try{
+    rgCatOnlyOk=localStorage.getItem("kgm.radio.onlyok")==="1"
+  }
+  catch{
+    rgCatOnlyOk=!1
+  }
+  function rgIsHls(e){
+    return /\.m3u8(\?|#|$)/i.test(e)||/\/hls\//i.test(e)
+  }
+  function rgHlsKill(){
+    if(!rgHls)return;
+    try{
+      rgHls.destroy()
+    }
+    catch(e){
+      
+    }
+    rgHls=null
+  }
+  function rgLoadHls(){
+    return new Promise((e,t)=>{
+      if(window.Hls)return e();
+      let r=document.createElement("script");
+      r.src=$t+"/hls.min.js",r.async=!0,r.onload=()=>e(),r.onerror=()=>t(new Error("HLS 组件加载失败"));
+      document.head.appendChild(r)
+    }
+    )
+  }
+  async function rgPlayHls(e){
+    await rgLoadHls();
+    let t=$t+"/api/radio/hls/playlist?url="+encodeURIComponent(e);
+    if(window.Hls&&window.Hls.isSupported()){
+      rgHlsKill(),rgHls=new window.Hls({
+        enableWorker:!1,lowLatencyMode:!1,backBufferLength:30,maxBufferLength:20
+      }
+      ),rgHls.on(window.Hls.Events.ERROR,(e,r)=>{
+        if(!r||!r.fatal)return;
+        rgHlsKill(),rgState="idle",$("电台信号中断，换一个台试试"),rgRender()
+      }
+      ),rgHls.loadSource(t),rgHls.attachMedia(rgAudio),rgAudio.play().catch(()=>{
+        
+      }
+      );
+      return
+    }
+    if(rgAudio.canPlayType("application/vnd.apple.mpegurl")){
+      rgAudio.src=t,rgAudio.load(),rgAudio.play().catch(()=>{
+        
+      }
+      );
+      return
+    }
+    throw new Error("当前浏览器不支持 HLS 电台，请更换浏览器")
+  }
+  async function rgLoadCat(offset){
+    // 请求进行中又点了新条件：记下来，等这次回来立刻按新条件再拉一次，避免点击被吞掉
+    if(rgCatBusy){rgCatDirty=Math.max(0,Number(offset)||0);return}
+    rgCatBusy=!0,rgCatOffset=Math.max(0,Number(offset)||0),rgRender();
+    try{
+      let e=await C("/radio/catalog?group="+encodeURIComponent(rgCatGroup)+"&q="+encodeURIComponent(rgCatQuery)+"&offset="+rgCatOffset+"&limit="+rgCatPage);
+      rgCat=Array.isArray(e.stations)?e.stations:[],rgCatTotal=Number(e.total)||0,rgCatGroups=Array.isArray(e.groups)?e.groups:[]
+    }
+    catch(e){
+      rgCat=[],rgCatTotal=0
+    }
+    rgCatBusy=!1,rgRender();
+    if(rgCatDirty!==null){let d=rgCatDirty;rgCatDirty=null,rgLoadCat(d)}
+  }
   function rgFind(e){
-    return rgStations.concat(rgResults).find(t=>t.id===e)||null
+    return rgStations.concat(rgResults,rgCat).find(t=>t.id===e)||null
+  }
+  // 逐个探测当前页电台在 NAS 所在网络能不能出声；结果只留在本次会话
+  async function rgCheckAll(){
+    if(rgCatChecking||!rgCat.length)return;
+    let list=rgCat.slice(),done=0;
+    rgCatChecking=!0,rgRender();
+    let run=async s=>{
+      try{
+        let r=await C("/radio/check?url="+encodeURIComponent(s.url));
+        rgCatCheck[s.id]=r&&r.ok?"ok":"bad"
+      }
+      catch(e){
+        rgCatCheck[s.id]="bad"
+      }
+      done++,rgRender()
+    };
+    for(let i=0;i<list.length;i+=4){
+      let batch=list.slice(i,i+4);
+      await Promise.all(batch.map(run));
+      if(i+4<list.length)await new Promise(r=>setTimeout(r,120))
+    }
+    rgCatChecking=!1;
+    try{
+      localStorage.setItem("kgm.radio.check",JSON.stringify(rgCatCheck))
+    }
+    catch{
+      /* 隐私模式下写不进去，本次会话内仍然有效 */
+    }
+    rgRender()
   }
   function rgFav(s){
     return !!s&&rgStations.some(e=>e.url===s.url)
@@ -3616,6 +3723,17 @@ ${Re(e.artist)}`;
       ...t,url:r
     }
     ;
+    if(rgIsHls(r)){
+      try{
+        await rgPlayHls(r)
+      }
+      catch(i){
+        rgState="idle",$(i.message||"这个电台播不了："+t.name),rgRender();
+        return
+      }
+      rgRender(!0);
+      return
+    }
     try{
       rgAudio.src=rgProxy(r),rgAudio.load()
     }
@@ -3647,11 +3765,12 @@ ${Re(e.artist)}`;
     t=(t<0?0:t+e+rgStations.length)%rgStations.length,rgPlay(rgStations[t])
   }
   async function rgFavAdd(e){
-    let t=rgResults.find(i=>i.id===e);
+    // 公共目录、国内电台两个列表都要能收藏，所以统一走 rgFind
+    let t=rgFind(e);
     if(!t)return;
     try{
       let i=await C("/radio/stations",{
-        name:t.name,url:t.url,country:t.country,tags:t.tags,bitrate:t.bitrate,codec:t.codec,favicon:t.favicon,source:"radio-browser"
+        name:t.name,url:t.url,country:t.country,tags:t.tags,bitrate:t.bitrate,codec:t.codec,favicon:t.favicon,source:t.source||"radio-browser"
       }
       );
       rgStations=i.stations||rgStations,$("已收藏，机身预置键已更新")
@@ -3708,8 +3827,10 @@ ${Re(e.artist)}`;
     
   }
   function rgResultRow(e){
-    let t=rgFav(e),r=e.favicon?`<img src="${f(e.favicon)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:w("radio");
-    return`<div class="rx-result"><span class="rr-ico">${r}</span><div class="rr-main"><div class="rr-name">${f(e.name)}</div><div class="rr-meta">${f([e.country,e.bitrate?e.bitrate+" kbps":"",(e.tags||[]).slice(0,3).join(" / ")].filter(Boolean).join(" \xB7 "))||"网络电台"}</div></div><button class="btn small" data-rg-audition="${f(e.id)}">${w("play")}试听</button><button class="btn small ${t?"":"soft"}" data-rg-fav="${f(e.id)}" ${t?"disabled":""}>${t?"已收藏":"收藏"}</button></div>`
+    let t=rgFav(e),r=e.favicon?`<img src="${f(e.favicon)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:w("radio"),
+        ck=rgCatCheck[e.id],
+        badge=ck?`<span class="rx-ck ${ck}" title="${ck==="ok"?"本机检测可播":"本机检测不通"}">${ck==="ok"?"\u2713":"\u2715"}</span>`:"";
+    return`<div class="rx-result ${ck==="bad"?"is-bad":""}"><span class="rr-ico">${r}</span><div class="rr-main"><div class="rr-name">${f(e.name)}${badge}</div><div class="rr-meta">${f([e.country,e.bitrate?e.bitrate+" kbps":"",(e.tags||[]).slice(0,3).join(" / ")].filter(Boolean).join(" \xB7 "))||"网络电台"}</div></div><button class="btn small" data-rg-audition="${f(e.id)}">${w("play")}试听</button><button class="btn small ${t?"":"soft"}" data-rg-fav="${f(e.id)}" ${t?"disabled":""}>${t?"已收藏":"收藏"}</button></div>`
   }
   function wradioPage(){
     rgLoaded||(rgLoaded=!0,rgLoadStations());
@@ -3722,7 +3843,7 @@ ${Re(e.artist)}`;
           length:24
         }
         ,()=>"<i></i>").join("");
-    let u=`<div class="rx-toolbar"><div class="rx-brand"><span class="rx-mark">${w("radio")}</span><div><p class="rx-brand-cn">酷狗电台</p><p class="rx-brand-en">Kugou Radio \xB7 Live</p></div></div><nav class="rx-tabs"><button class="rx-pill ${rgTab==="radio"?"active":""}" data-rg-tab="radio">电台</button><button class="rx-pill ${rgTab==="mine"?"active":""}" data-rg-tab="mine">我的电台</button><button class="rx-pill ${rgTab==="catalog"?"active":""}" data-rg-tab="catalog">公共目录</button></nav><div class="rx-meta"><span class="rx-dot ${e?"live":t?"buf":"green"}"></span><span>${t?"Tuning":e?"On air":"Standby"}</span><span class="rx-clock">${rgClock()}</span></div></div>`;
+    let u=`<div class="rx-toolbar"><div class="rx-brand"><span class="rx-mark">${w("radio")}</span><div><p class="rx-brand-cn">酷狗电台</p><p class="rx-brand-en">Kugou Radio \xB7 Live</p></div></div><nav class="rx-tabs"><button class="rx-pill ${rgTab==="radio"?"active":""}" data-rg-tab="radio">电台</button><button class="rx-pill ${rgTab==="lib"?"active":""}" data-rg-tab="lib">电台库</button><button class="rx-pill ${rgTab==="mine"?"active":""}" data-rg-tab="mine">我的电台</button><button class="rx-pill ${rgTab==="catalog"?"active":""}" data-rg-tab="catalog">公共目录</button></nav><div class="rx-meta"><span class="rx-dot ${e?"live":t?"buf":"green"}"></span><span>${t?"Tuning":e?"On air":"Standby"}</span><span class="rx-clock">${rgClock()}</span></div></div>`;
     let d=`<div class="rx-stage"><div class="rx-device-wrap"><div class="rx-device-shadow"></div><div class="rx-chassis"><div class="rx-foot left"></div><div class="rx-foot right"></div><div class="rx-face"><div class="rx-grain"></div><div class="rx-top"><div class="rx-brandlet"><span class="rx-mini-knob">${w("radio")}</span><div><p class="rx-brand-en">Kugou Radio</p><p class="rx-model">MODEL R-01 / HI-FI</p></div></div><div class="rx-air ${e?"live":t?"buffering":""}"><span class="rx-dot"></span>${t?"Tuning":e?"On air":"Standby"}</div></div><div class="rx-body"><div class="rx-speaker"><div class="rx-speaker-frame"><div class="rx-mesh"><span class="rx-badge">FM RADIO</span><div class="rx-speaker-foot"><p>KUGOU</p><span>High fidelity \xB7 6\u03A9</span></div></div><div class="rx-chip">酷狗电台 \xB7 CH ${n}</div></div></div><div class="rx-controls"><div class="rx-lcd ${rgNow||t?"on":""} ${t?"buffering":""}"><div class="rx-scan"></div><div class="rx-lcd-top"><span class="rx-lcd-ch">CH ${n}</span><span class="rx-mode ${e?"live":t?"buf":""}">${t?"TUNING":e?"LIVE":rgState==="paused"?"PAUSED":"READY"}</span></div><div class="rx-lcd-mid"><p class="rx-lcd-title">${f(a)}</p>${t?'<p class="rx-tune">调谐中<i></i><i></i><i></i></p>':""}</div><div class="rx-lcd-bottom"><span class="rx-freq">${f(s)}</span><div class="rx-bars ${e?"on":""}">${l}</div></div></div><div class="rx-slider-block"><div class="rx-slider-head"><span>选台</span><span class="rx-slider-val">${r?n+"/"+String(r).padStart(2,"0"):"--"}</span></div><input class="rx-slider" type="range" min="0" max="${Math.max(0,r-1)}" step="1" value="${i}" data-rg-tune ${r?"":"disabled"} aria-label="选择电台"></div><div class="rx-slider-block"><div class="rx-slider-head"><span>音量</span><span class="rx-slider-val">${Math.round(rgAudio.volume*100)}%</span></div><input class="rx-slider vol" type="range" min="0" max="100" step="1" value="${Math.round(rgAudio.volume*100)}" id="rg-volume" aria-label="电台音量"></div><div class="rx-keys"><button class="rx-key" data-rg-step="-1" aria-label="上一台" ${r?"":"disabled"}>${w("prev")}</button><button class="rx-key primary ${e?"active":""}" data-rg-toggle aria-label="${e?"暂停":"播放"}">${t?'<span class="rx-spin"></span>':w(e?"pause":"play")}</button><button class="rx-key" data-rg-step="1" aria-label="下一台" ${r?"":"disabled"}>${w("next")}</button><button class="rx-key" data-rg-tab="mine" aria-label="我的电台">${w("list")}</button></div></div></div><div class="rx-bottom"><span>Analog feel \xB7 Digital signal</span><span><i class="rx-dot green"></i>Stereo \xB7 44.1 kHz</span></div></div></div></div></div>`;
     let g=r?rgStations.map((m,o)=>`<button class="rx-fav ${rgNow&&rgNow.id===m.id?"active":""}" data-rg-play="${f(m.id)}"><span class="rx-no">${String(o+1).padStart(2,"0")}</span><span class="rx-st-main"><span class="rx-st-name">${f(m.name)}</span><span class="rx-st-meta">${f([m.country,m.bitrate?m.bitrate+" kbps":"",(m.tags||[]).slice(0,2).join(" / ")].filter(Boolean).join(" \xB7 "))||"直播流"}</span></span>${rgNow&&rgNow.id===m.id&&e?'<span class="rx-st-live"><i></i>LIVE</span>':""}</button>`).join(""):`<div class="rx-empty">${f(rgError||"还没有收藏的电台，去「我的电台」添加流地址。")}</div>`,
         y=`<section class="rx-collect"><div class="rx-collect-head"><h3>收藏频道</h3><span class="rx-count">${r}</span><button class="btn small soft" data-rg-tab="mine">管理</button></div><div class="rx-fav-grid">${g}</div></section>`;
@@ -3730,6 +3851,14 @@ ${Re(e.artist)}`;
     if(rgTab==="mine"){
       let m=rgStations.length?rgStations.map((o,b)=>`<div class="rx-row"><span class="rx-no">${String(b+1).padStart(2,"0")}</span><div class="rx-st-main"><div class="rx-st-name">${f(o.name)}</div><div class="rx-st-meta">${f(o.url)}</div></div><div class="rx-row-actions"><button class="btn small" data-rg-play="${f(o.id)}">${w("play")}收听</button><button class="btn small soft" data-rg-del="${f(o.id)}">删除</button></div></div>`).join(""):`<div class="rx-empty">还没有收藏的电台，下面粘一个流地址即可添加。</div>`;
       p=`<div class="rx-panel rx-deck"><div class="rx-panel-head"><h2>我的电台</h2><p>收藏的频道会出现在机身预置键上；直播流不写入 NAS。</p></div><div class="rx-mine">${m}</div><form id="radio-add-form" class="rx-add"><input name="name" placeholder="电台名称（可选）" maxlength="60"><input name="url" placeholder="流地址，如 https://.../stream 或 .m3u / .pls" required><input name="favicon" placeholder="封面链接（可选）"><button class="btn primary" type="submit">添加电台</button></form></div>`
+    }
+    else if(rgTab==="lib"){
+      let shown=rgCatOnlyOk?rgCat.filter(s=>rgCatCheck[s.id]!=="bad"):rgCat,
+          from=rgCatTotal?rgCatOffset+1:0,to=Math.min(rgCatOffset+rgCat.length,rgCatTotal),
+          checked=Object.keys(rgCatCheck).length,
+          chips=rgCatGroups.map(g=>`<button class="rx-chip-btn ${rgCatGroup===g?"active":""}" data-rg-cat-group="${f(g)}">${f(g)}</button>`).join(""),
+          m=rgCatBusy?`<div class="rx-empty">正在读取电台库…</div>`:shown.length?shown.map(rgResultRow).join(""):`<div class="rx-empty">${f(rgCatOnlyOk?"这一页检测下来都不通，翻页再看看，或者点「只看可用」切回全部。":rgCatQuery?`没有找到「${rgCatQuery}」相关的电台`:"这个分组暂时没有电台")}</div>`;
+      p=`<div class="rx-panel rx-deck"><div class="rx-panel-head"><h2>电台库</h2><p>手工整理的直播流清单 \xB7 经 NAS 转发播放，不缓存内容。</p><span class="rx-panel-tools"><button class="btn small soft" data-rg-cat-check="" ${rgCatChecking||!rgCat.length?"disabled":""}>${rgCatChecking?"检测中…":checked?"重新检测":"检测可用性"}</button><button class="btn small soft ${rgCatOnlyOk?"active":""}" data-rg-cat-only="">只看可用${checked?`（${rgCat.filter(s=>rgCatCheck[s.id]==="ok").length}）`:""}</button></span></div><form id="radio-lib-form" class="rx-search"><label>${w("search")}<input id="rg-cat-query" value="${f(rgCatQuery)}" placeholder="搜电台名，如 音乐、交通、BBC"></label><button class="btn primary" type="submit">搜索</button>${rgCatQuery?'<button class="btn soft" type="button" data-rg-cat-clear="">清除</button>':""}</form><div class="rx-filters">${chips}</div><div class="rx-results">${m}</div><div class="rx-pager"><span>${rgCatTotal?`第 ${from}\u2013${to} 条 \xB7 共 ${rgCatTotal} 个`:""}</span><span><button class="btn small soft" data-rg-cat-page="-1" ${rgCatOffset?"":"disabled"}>上一页</button><button class="btn small soft" data-rg-cat-page="1" ${rgCatOffset+rgCatPage<rgCatTotal?"":"disabled"}>下一页</button></span></div></div>`
     }
     else if(rgTab==="catalog"){
       let m=rgBusy?`<div class="rx-empty">正在搜索公共目录…</div>`:rgResults.length?rgResults.map(rgResultRow).join(""):`<div class="rx-empty">${f(rgNotice||"点「热门」或「国内」浏览公共频道，也可以直接搜索。")}</div>`;
@@ -3777,6 +3906,7 @@ ${Re(e.artist)}`;
   }
   function rgHalt(){
     if(!rgAudio)return;
+    rgHlsKill();
     try{
       (rgAudio.paused&&!rgAudio.src)||(rgAudio.pause(),rgAudio.removeAttribute("src"),rgAudio.load())
     }
@@ -5153,7 +5283,34 @@ document.addEventListener("click",async e=>{
         return
       }
       if(t.dataset.rgTab){
-        rgTab=t.dataset.rgTab,rgTab==="catalog"&&!rgResults.length&&!rgBusy&&rgLoadCatalog(),rgRender();
+        rgTab=t.dataset.rgTab,rgTab==="catalog"&&!rgResults.length&&!rgBusy&&rgLoadCatalog(),rgTab==="lib"&&!rgCat.length&&!rgCatBusy&&rgLoadCat(0),rgRender();
+        return
+      }
+      if(t.dataset.rgCatGroup){
+        rgCatGroup=t.dataset.rgCatGroup,rgCatCheck={},rgLoadCat(0);
+        return
+      }
+      if(t.dataset.rgCatCheck!==void 0){
+        rgCheckAll();
+        return
+      }
+      if(t.dataset.rgCatOnly!==void 0){
+        rgCatOnlyOk=!rgCatOnlyOk;
+        try{
+          localStorage.setItem("kgm.radio.onlyok",rgCatOnlyOk?"1":"0")
+        }
+        catch{
+          /* 忽略 */
+        }
+        rgRender();
+        return
+      }
+      if(t.dataset.rgCatPage){
+        rgLoadCat(rgCatOffset+Number(t.dataset.rgCatPage)*rgCatPage);
+        return
+      }
+      if(t.dataset.rgCatClear!==void 0){
+        rgCatQuery="",rgLoadCat(0);
         return
       }
       if(t.dataset.rgPlay){
@@ -5614,6 +5771,12 @@ document.addEventListener("click",async e=>{
       e.preventDefault();
       let t=c("#rg-query");
       rgQuery=t?t.value.trim():"",rgLoadCatalog();
+      return
+    }
+    if(e.target.id==="radio-lib-form"){
+      e.preventDefault();
+      let t=c("#rg-cat-query");
+      rgCatQuery=t?t.value.trim():"",rgLoadCat(0);
       return
     }
     if(e.target.id==="pod-rss-form"){

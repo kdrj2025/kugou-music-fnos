@@ -1,0 +1,1702 @@
+[
+ {
+  "name": "RTHK Radio 1",
+  "url": "https://rthkaudio1-lh.akamaihd.net/i/radio1_1@355864/master.m3u8",
+  "group": "香港"
+ },
+ {
+  "name": "RTHK Radio 2",
+  "url": "https://rthkaudio2-lh.akamaihd.net/i/radio2_1@355865/master.m3u8",
+  "group": "香港"
+ },
+ {
+  "name": "RTHK Radio 3",
+  "url": "https://rthkaudio3-lh.akamaihd.net/i/radio3_1@355866/master.m3u8",
+  "group": "香港"
+ },
+ {
+  "name": "RTHK Radio 5",
+  "url": "https://rthkaudio5-lh.akamaihd.net/i/radio5_1@355868/master.m3u8",
+  "group": "香港"
+ },
+ {
+  "name": "RTHK Radio 6",
+  "url": "https://rthkaudio6-lh.akamaihd.net/i/radiopth_1@355869/master.m3u8",
+  "group": "香港"
+ },
+ {
+  "name": "CGTN Radio",
+  "url": "http://sk.cri.cn/am846.m3u8",
+  "group": "国际台"
+ },
+ {
+  "name": "CRI环球资讯广播",
+  "url": "http://satellitepull.cnr.cn/live/wxhqzx01/playlist.m3u8",
+  "group": "国际台"
+ },
+ {
+  "name": "CRI华语环球广播",
+  "url": "http://sk.cri.cn/hyhq.m3u8",
+  "group": "国际台"
+ },
+ {
+  "name": "CRI南海之声",
+  "url": "http://sk.cri.cn/nhzs.m3u8",
+  "group": "国际台"
+ },
+ {
+  "name": "CRI世界华声",
+  "url": "http://sk.cri.cn/hxfh.m3u8",
+  "group": "国际台"
+ },
+ {
+  "name": "CNR中国之声",
+  "url": "http://ngcdn001.cnr.cn/live/zgzs/index.m3u8",
+  "group": "央广"
+ },
+ {
+  "name": "CNR经济之声",
+  "url": "http://ngcdn002.cnr.cn/live/jjzs/index.m3u8",
+  "group": "央广"
+ },
+ {
+  "name": "CNR文艺之声",
+  "url": "http://audiows010.cnr.cn/live/wyzs192/playlist.m3u8",
+  "group": "央广"
+ },
+ {
+  "name": "CNR阅读之声",
+  "url": "http://ngcdn014.cnr.cn/live/ylgb/index.m3u8",
+  "group": "央广"
+ },
+ {
+  "name": "CNR台海之声",
+  "url": "http://ngcdn005.cnr.cn/live/zhzs/index.m3u8",
+  "group": "央广"
+ },
+ {
+  "name": "CNR乡村之声",
+  "url": "http://ngcdn017.cnr.cn/live/xczs/index.m3u8",
+  "group": "央广"
+ },
+ {
+  "name": "CNR老年之声",
+  "url": "http://ngcdn011.cnr.cn/live/lnzs/index.m3u8",
+  "group": "央广"
+ },
+ {
+  "name": "CNR民族之声",
+  "url": "http://ngcdn009.cnr.cn/live/mzzs/index.m3u8",
+  "group": "央广"
+ },
+ {
+  "name": "CNR香港之声",
+  "url": "http://ngcdn008.cnr.cn/live/xgzs/index.m3u8",
+  "group": "央广"
+ },
+ {
+  "name": "CNR大湾区之声",
+  "url": "http://ngcdn007.cnr.cn/live/hxzs/index.m3u8",
+  "group": "央广"
+ },
+ {
+  "name": "CNR神州之声",
+  "url": "http://ngcdn006.cnr.cn/live/szzs/index.m3u8",
+  "group": "央广"
+ },
+ {
+  "name": "CNR中国交通广播",
+  "url": "http://ngcdn016.cnr.cn/live/gsgljtgb/index.m3u8",
+  "group": "央广"
+ },
+ {
+  "name": "CNR维吾尔语广播",
+  "url": "http://ngcdn013.cnr.cn/live/wygb/index.m3u8",
+  "group": "央广"
+ },
+ {
+  "name": "CNR藏语广播",
+  "url": "http://ngcdn012.cnr.cn/live/zygb/index.m3u8",
+  "group": "央广"
+ },
+ {
+  "name": "CNR哈萨克语广播",
+  "url": "http://ngcdn025.cnr.cn/live/hygb/index.m3u8",
+  "group": "央广"
+ },
+ {
+  "name": "长三角之声",
+  "url": "http://satellitepull.cnr.cn/live/wx32dfgbdt/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "第一财经广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32dycjgb/playlist.m3u8",
+  "group": "电视伴音"
+ },
+ {
+  "name": "CCTV1 综合",
+  "url": "https://cctv5cncc.v.wscdns.com/live/cctv1_1/index.m3u8?adapt=0&BR=audio",
+  "group": "电视伴音"
+ },
+ {
+  "name": "CCTV2 财经",
+  "url": "https://cctv5cncc.v.wscdns.com/live/cctv2_1/index.m3u8?adapt=0&BR=audio",
+  "group": "电视伴音"
+ },
+ {
+  "name": "CCTV3 综艺",
+  "url": "http://cctv.v.myalicdn.com/live/cctv3_1audio.m3u8",
+  "group": "电视伴音"
+ },
+ {
+  "name": "CCTV4 中文国际 亚洲",
+  "url": "https://cctv5cncc.v.wscdns.com/live/cctv4_1/index.m3u8?adapt=0&BR=audio",
+  "group": "电视伴音"
+ },
+ {
+  "name": "CCTV4 中文国际 欧洲",
+  "url": "https://cctv5cncc.v.wscdns.com/live/cctveurope_1/index.m3u8?adapt=0&BR=audio",
+  "group": "电视伴音"
+ },
+ {
+  "name": "CCTV4 中文国际 美洲",
+  "url": "https://cctv5cncc.v.wscdns.com/live/cctvamerica_1/index.m3u8?adapt=0&BR=audio",
+  "group": "电视伴音"
+ },
+ {
+  "name": "CCTV5 体育",
+  "url": "https://cctv5cncc.v.wscdns.com/live/cctv5_1/index.m3u8?adapt=0&BR=audio",
+  "group": "电视伴音"
+ },
+ {
+  "name": "CCTV5+ 体育赛事",
+  "url": "https://cctv5cncc.v.wscdns.com/live/cctv5plus_1/index.m3u8?adapt=0&BR=audio",
+  "group": "电视伴音"
+ },
+ {
+  "name": "CCTV6 电影",
+  "url": "http://cctv.v.myalicdn.com/live/cctv6_1audio.m3u8",
+  "group": "电视伴音"
+ },
+ {
+  "name": "CCTV7 国防军事",
+  "url": "https://cctv5cncc.v.wscdns.com/live/cctv7_1/index.m3u8?adapt=0&BR=audio",
+  "group": "电视伴音"
+ },
+ {
+  "name": "CCTV8 电视剧",
+  "url": "http://cctv.v.myalicdn.com/live/cctv8_1audio.m3u8",
+  "group": "电视伴音"
+ },
+ {
+  "name": "CCTV9 纪录",
+  "url": "https://cctv5cncc.v.wscdns.com/live/cctvjilu_1/index.m3u8?adapt=0&BR=audio",
+  "group": "电视伴音"
+ },
+ {
+  "name": "CCTV10 科教",
+  "url": "https://cctv5cncc.v.wscdns.com/live/cctv10_1/index.m3u8?adapt=0&BR=audio",
+  "group": "电视伴音"
+ },
+ {
+  "name": "CCTV11 戏曲",
+  "url": "https://cctv5cncc.v.wscdns.com/live/cctv11_1/index.m3u8?adapt=0&BR=audio",
+  "group": "电视伴音"
+ },
+ {
+  "name": "CCTV12 社会与法",
+  "url": "https://cctv5cncc.v.wscdns.com/live/cctv12_1/index.m3u8?adapt=0&BR=audio",
+  "group": "电视伴音"
+ },
+ {
+  "name": "CCTV13 新闻",
+  "url": "https://cctv5cncc.v.wscdns.com/live/cctv13_1/index.m3u8?adapt=0&BR=audio",
+  "group": "电视伴音"
+ },
+ {
+  "name": "CCTV14 少儿",
+  "url": "https://cctv5cncc.v.wscdns.com/live/cctvchild_1/index.m3u8?adapt=0&BR=audio",
+  "group": "电视伴音"
+ },
+ {
+  "name": "CCTV15 音乐",
+  "url": "https://cctv5cncc.v.wscdns.com/live/cctv15_1/index.m3u8?adapt=0&BR=audio",
+  "group": "电视伴音"
+ },
+ {
+  "name": "CCTV16 奥林匹克",
+  "url": "https://cctv5cncc.v.wscdns.com/live/cctv16_1/index.m3u8?adapt=0&BR=audio",
+  "group": "电视伴音"
+ },
+ {
+  "name": "CCTV17 农业农村",
+  "url": "https://cctv5cncc.v.wscdns.com/live/cctv17_1/index.m3u8?adapt=0&BR=audio",
+  "group": "电视伴音"
+ },
+ {
+  "name": "CGTN",
+  "url": "http://stream.zeno.fm/ambvmys65rquv",
+  "group": "国际台"
+ },
+ {
+  "name": "全国治安交通网",
+  "url": "http://stream.pbs.gov.tw:1935/live/mp3:PBS/playlist.m3u8",
+  "group": "台湾"
+ },
+ {
+  "name": "CityFM|城市广播",
+  "url": "http://fm929.cityfm.tw:8080/929.mp3",
+  "group": "台湾"
+ },
+ {
+  "name": "CityFM|台北健康",
+  "url": "http://fm901.cityfm.tw:8080/901.mp3",
+  "group": "台湾"
+ },
+ {
+  "name": "CityFM|台南之音",
+  "url": "http://fm971.cityfm.tw:8080/971.mp3",
+  "group": "台湾"
+ },
+ {
+  "name": "正义电台",
+  "url": "http://211.20.119.103:8081",
+  "group": "台湾"
+ },
+ {
+  "name": "太阳电台",
+  "url": "http://211.20.119.102:8081",
+  "group": "台湾"
+ },
+ {
+  "name": "台北广播电台FM93.1",
+  "url": "https://stream.ginnet.cloud/live0130lo-yfyo/_definst_/fm/playlist.m3u8",
+  "group": "台湾"
+ },
+ {
+  "name": "台北广播电台AM1134",
+  "url": "https://stream.ginnet.cloud/live0130lo-yfyo/_definst_/am/playlist.m3u8",
+  "group": "台湾"
+ },
+ {
+  "name": "台中广播电台",
+  "url": "http://211.20.119.101:8081",
+  "group": "台湾"
+ },
+ {
+  "name": "中广音乐网",
+  "url": "http://stream.rcs.revma.com/ks4vsmg3qtzuv",
+  "group": "台湾"
+ },
+ {
+  "name": "中广新闻网",
+  "url": "http://stream.rcs.revma.com/78fm9wyy2tzuv",
+  "group": "台湾"
+ },
+ {
+  "name": "中广流行网",
+  "url": "http://stream.rcs.revma.com/aw9uqyxy2tzuv",
+  "group": "台湾"
+ },
+ {
+  "name": "News98新闻台",
+  "url": "http://stream.rcs.revma.com/55tyxsy4qtzuv",
+  "group": "台湾"
+ },
+ {
+  "name": "飞碟电台",
+  "url": "http://stream.rcs.revma.com/em90w4aeewzuv",
+  "group": "台湾"
+ },
+ {
+  "name": "宝岛联播网|宝岛新声",
+  "url": "http://stream.superfm99-1.com.tw:8555",
+  "group": "台湾"
+ },
+ {
+  "name": "宝岛联播网|大千电台",
+  "url": "http://stream.superfm99-1.com.tw:8554",
+  "group": "台湾"
+ },
+ {
+  "name": "国立教育电台",
+  "url": "http://wowza.ner.gov.tw/live/_definst_/1/playlist.m3u8",
+  "group": "台湾"
+ },
+ {
+  "name": "台湾古典音乐台",
+  "url": "http://59.120.88.155:8000/live.mp3",
+  "group": "台湾"
+ },
+ {
+  "name": "CAPITAL 958",
+  "url": "https://19183.live.streamtheworld.com/CAPITAL958FM_PREM.aac",
+  "group": "海外"
+ },
+ {
+  "name": "988友声有色",
+  "url": "http://23023.live.streamtheworld.com/988_FMAAC.aac",
+  "group": "海外"
+ },
+ {
+  "name": "MY",
+  "url": "https://astro1.rastream.com/myfm",
+  "group": "海外"
+ },
+ {
+  "name": "8FM",
+  "url": "https://mediaprima.rastream.com/mediaprima-onefm",
+  "group": "海外"
+ },
+ {
+  "name": "好FM",
+  "url": "https://22283.live.streamtheworld.com/HAO_963AAC.aac",
+  "group": "海外"
+ },
+ {
+  "name": "YES 933",
+  "url": "https://22393.live.streamtheworld.com/YES933_PREM.aac",
+  "group": "海外"
+ },
+ {
+  "name": "LOVE 972",
+  "url": "https://14033.live.streamtheworld.com/LOVE972FM_PREM.aac",
+  "group": "海外"
+ },
+ {
+  "name": "UFM 1003",
+  "url": "https://22283.live.streamtheworld.com/UFM_1003AAC.aac",
+  "group": "海外"
+ },
+ {
+  "name": "Radio France Internationale",
+  "url": "https://rfienchinois64k.ice.infomaniak.ch/rfienchinois-64.mp3",
+  "group": "海外"
+ },
+ {
+  "name": "CNA 938",
+  "url": "https://14033.live.streamtheworld.com/938NOW_PREM.aac",
+  "group": "海外"
+ },
+ {
+  "name": "Eclectic24",
+  "url": "https://kcrw.streamguys1.com/kcrw_192k_mp3_on_air",
+  "group": "海外"
+ },
+ {
+  "name": "VOCALO",
+  "url": "https://stream.wbez.org/vocalolinear",
+  "group": "海外"
+ },
+ {
+  "name": "WUNC",
+  "url": "http://216.246.39.189/wunc-source",
+  "group": "海外"
+ },
+ {
+  "name": "KJZZ",
+  "url": "http://kjzz.streamguys1.com/kjzz_aac_high",
+  "group": "海外"
+ },
+ {
+  "name": "WLRN",
+  "url": "https://hls.wlrn.mobi/live/WLRNFMAAC/live/WLRNFMAAC256/playlist.m3u8",
+  "group": "海外"
+ },
+ {
+  "name": "WBEZ",
+  "url": "http://stream.wbez.org/wbezlinear",
+  "group": "海外"
+ },
+ {
+  "name": "HPM News",
+  "url": "http://stream.houstonpublicmedia.org/news-aac-256",
+  "group": "海外"
+ },
+ {
+  "name": "MPR News",
+  "url": "http://nis.stream.publicradio.org/nis.mp3",
+  "group": "海外"
+ },
+ {
+  "name": "WOSU",
+  "url": "http://wosu.streamguys1.com/NPR_256",
+  "group": "海外"
+ },
+ {
+  "name": "KQED",
+  "url": "http://hls.kqed.org/kqed/256/playlist.m3u8",
+  "group": "海外"
+ },
+ {
+  "name": "WAMU",
+  "url": "http://hls-1.wamu.org/itunes/256/playlist.m3u8",
+  "group": "海外"
+ },
+ {
+  "name": "KPBS",
+  "url": "http://kpbs-wowza.streamguys1.com/live/smil:kpbs.smil/live/kpbs256kaac.stream/playlist.m3u8",
+  "group": "海外"
+ },
+ {
+  "name": "CPR",
+  "url": "https://stream2.cprnetwork.org/2198_256.aac/playlist.m3u8",
+  "group": "海外"
+ },
+ {
+  "name": "KWMU",
+  "url": "http://kwmu-flash.streamguys1.com/live/smil:kwmu1.smil/live/kwmu1-256k.stream/playlist.m3u8",
+  "group": "海外"
+ },
+ {
+  "name": "GPB",
+  "url": "http://gpb-hls.streamguys1.com/itunes256/playlist.m3u8",
+  "group": "海外"
+ },
+ {
+  "name": "WUWM",
+  "url": "http://wuwm.streamguys1.com/live",
+  "group": "海外"
+ },
+ {
+  "name": "NHPR",
+  "url": "http://205.234.238.46/nhpr-256-source.aac",
+  "group": "海外"
+ },
+ {
+  "name": "WBHM",
+  "url": "https://audio.wbhm.org/live.m4a",
+  "group": "海外"
+ },
+ {
+  "name": "CNN International",
+  "url": "http://tunein.ord.streamguys1.com/secure-CNNi",
+  "group": "海外"
+ },
+ {
+  "name": "Al Jazeera",
+  "url": "http://tunein.ord.streamguys1.com/secure-aljazeera-english",
+  "group": "海外"
+ },
+ {
+  "name": "MSNBC",
+  "url": "http://tunein.ord.streamguys1.com/secure-msnbc-premium",
+  "group": "海外"
+ },
+ {
+  "name": "阿里郎电台(视频)",
+  "url": "https://amdlive-ch03-ctnd-com.akamaized.net/arirang_3ch/smil:arirang_3ch.smil/playlist.m3u8",
+  "group": "海外"
+ },
+ {
+  "name": "阿里郎电台(音频)",
+  "url": "http://amdlive-ch03.ctnd.com.edgesuite.net/arirang_3ch/arirang_3ch_audio/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "Today’s Hits",
+  "url": "http://rfcmedia.streamguys1.com/MusicPulsePremium.mp3",
+  "group": "海外"
+ },
+ {
+  "name": "Pop Hits",
+  "url": "http://rfcmedia.streamguys1.com/newpophitspremium.mp3",
+  "group": "海外"
+ },
+ {
+  "name": "Alternative Hits",
+  "url": "http://rfcmedia.streamguys1.com/alternativehitspremium.mp3",
+  "group": "海外"
+ },
+ {
+  "name": "Country Hits",
+  "url": "http://rfcmedia.streamguys1.com/countryhitspremium.mp3",
+  "group": "海外"
+ },
+ {
+  "name": "Country Roads",
+  "url": "http://rfcmedia.streamguys1.com/countryroadspremium.mp3",
+  "group": "海外"
+ },
+ {
+  "name": "Relax & Unwind",
+  "url": "http://rfcmedia.streamguys1.com/relaxationpremium.mp3",
+  "group": "海外"
+ },
+ {
+  "name": "Smooth Jazz",
+  "url": "http://rfcmedia.streamguys1.com/smoothjazzpremium.mp3",
+  "group": "海外"
+ },
+ {
+  "name": "The Hit List",
+  "url": "http://rfcmedia.streamguys1.com/srhitlist.mp3",
+  "group": "海外"
+ },
+ {
+  "name": "Dance One",
+  "url": "http://rfcmedia.streamguys1.com/srdanceone.mp3",
+  "group": "海外"
+ },
+ {
+  "name": "Disco Beats",
+  "url": "http://rfcmedia.streamguys1.com/srdiscobeats.mp3",
+  "group": "海外"
+ },
+ {
+  "name": "Today's Country Hits",
+  "url": "http://rfcmedia.streamguys1.com/srtodayscountryhits.mp3",
+  "group": "海外"
+ },
+ {
+  "name": "V2BEAT",
+  "url": "https://stream.v2beat.live/icecast.audio?t=file.mp3",
+  "group": "海外"
+ },
+ {
+  "name": "Coffee House",
+  "url": "http://rfcmedia.streamguys1.com/coffeehousepremium.mp3",
+  "group": "海外"
+ },
+ {
+  "name": "AsiaFM 亚洲音乐",
+  "url": "http://asiafm.hk:8000/asiafm",
+  "group": "海外"
+ },
+ {
+  "name": "AsiaFM 亚洲经典",
+  "url": "http://goldfm.cn:8000/goldfm",
+  "group": "海外"
+ },
+ {
+  "name": "AsiaFM 亚洲天空",
+  "url": "http://funradio.cn:8000/funradio",
+  "group": "海外"
+ },
+ {
+  "name": "AsiaFM HD音乐",
+  "url": "http://asiafm.hk:8000/asiahd",
+  "group": "海外"
+ },
+ {
+  "name": "沐耳电台",
+  "url": "http://mplay.muearfm.cn/muearfm/fm666.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "动感音悦台",
+  "url": "http://stream3.hndt.com/now/ufjjbZxV/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "潮流音悦台",
+  "url": "http://play-radio-stream3.hndt.com/now/Or5au0KN/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "警广之声",
+  "url": "http://play-radio-stream3.hndt.com/now/prIgXGFo/playlist.m3u8",
+  "group": "台湾"
+ },
+ {
+  "name": "天籁之音-经典正流行",
+  "url": "http://play-radio-stream3.hndt.com/now/WUBA5hW2/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "天籁之音 Hi-Fi Radio",
+  "url": "http://play-radio-stream3.hndt.com/now/JxkyN5mR/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "天籁之音-国风",
+  "url": "http://play-radio-stream3.hndt.com/now/UzPxbRaT/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "民谣 蓝调",
+  "url": "http://play-radio-stream3.hndt.com/now/XWfN89gh/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "舞迷心窍",
+  "url": "http://play-radio-stream3.hndt.com/now/WBhgSD3A/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "心灵音乐馆",
+  "url": "http://play-radio-stream3.hndt.com/now/AFqvb0VX/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "80后音悦台",
+  "url": "http://stream3.hndt.com/now/SFZeH2cb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "经典FM",
+  "url": "http://stream3.hndt.com/now/C5NvUpwy/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "格莱美音乐台",
+  "url": "http://stream3.hndt.com/now/yorSd1X2/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "卷卷猫电台",
+  "url": "http://stream3.hndt.com/now/PHucVOu2/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "安全百科",
+  "url": "http://stream3.hndt.com/now/4pcovD2L/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "民谣音乐",
+  "url": "http://stream3.hndt.com/now/DTK5qc83/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "天籁古典",
+  "url": "http://stream3.hndt.com/now/MdOpB4zP/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "摇滚天空",
+  "url": "http://stream3.hndt.com/now/SXJtR4M4/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "天津静海区综合广播·交通广播网",
+  "url": "http://starfish.bj.aliyun.001.qingting.fm:8000/jingdianFM1008",
+  "group": "省市台"
+ },
+ {
+  "name": "湖南潇湘之声",
+  "url": "http://satellitepull.cnr.cn/live/wx32hunyygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "湖南经济广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32hunjjgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "湖南交通广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32hunjtgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "湖南金鹰之声",
+  "url": "http://satellitepull.cnr.cn/live/wx32955/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "湖南综合广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32hunxwgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "京津冀之声",
+  "url": "http://audiolive.rbc.cn:1935/live/fm945/96K/tzwj_video.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "北京新闻广播",
+  "url": "http://satellitepull.cnr.cn/live/wxbjxwgb/playlist.m3u8",
+  "group": "电视伴音"
+ },
+ {
+  "name": "北京交通广播",
+  "url": "http://audiolive.rbc.cn:1935/live/fm1039/96K/tzwj_video.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "北京青年广播",
+  "url": "http://audiolive.rbc.cn:1935/live/am927/96K/tzwj_video.m3u8",
+  "group": "电视伴音"
+ },
+ {
+  "name": "北京外语广播",
+  "url": "http://audiolive.rbc.cn:1935/live/am774/96K/tzwj_video.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "北京城市广播·副中心之声",
+  "url": "http://audiolive.rbc.cn:1935/live/fm1073/96K/tzwj_video.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "北京文艺广播",
+  "url": "http://123.56.16.201:1935/live/fm876/96K/tzwj_video.m3u8",
+  "group": "电视伴音"
+ },
+ {
+  "name": "北京故事广播",
+  "url": "http://123.56.16.201:1935/live/am603/96K/tzwj_video.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "北京体育广播",
+  "url": "http://audiolive.rbc.cn:1935/live/fm1025/96K/tzwj_video.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "江苏故事广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32jsgsgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "江苏新闻综合广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32jsxwzhgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "江苏新闻广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32jsxwgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "江苏文艺广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32jswygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "江苏金陵之声",
+  "url": "http://satellitepull.cnr.cn/live/wx32jsqctp/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "江苏交通广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32jsjtgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "江苏财经广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32jscjgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "江苏健康广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32jsjkgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "安徽之声",
+  "url": "http://satellitepull.cnr.cn/live/wxahxxgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "安徽生活广播·城市之声",
+  "url": "http://satellitepull.cnr.cn/live/wxahshgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "安徽经济广播",
+  "url": "http://satellitepull.cnr.cn/live/wxahjjgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "安徽交通广播",
+  "url": "http://satellitepull.cnr.cn/live/wxahjtgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "安徽旅游广播·高速之声",
+  "url": "http://satellitepull.cnr.cn/live/wxahlygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "安徽戏曲广播·动听995",
+  "url": "http://satellitepull.cnr.cn/live/wxahxqgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "安徽故事广播",
+  "url": "http://satellitepull.cnr.cn/live/wxahxspsgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "湖北之声",
+  "url": "http://satellitepull.cnr.cn/live/wx32hubzsgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "楚天交通广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32hubctjtgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "武汉新闻广播",
+  "url": "http://stream.appwuhan.com/xwpdzb/sd/live.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "武汉交通广播",
+  "url": "http://stream.appwuhan.com/jtpdzb/sd/live.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "武汉经济广播",
+  "url": "http://stream.appwuhan.com/cjpdzb/sd/live.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "河北文艺广播",
+  "url": "http://satellitepull.cnr.cn/live/wxhebwygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "河北综合广播",
+  "url": "http://satellitepull.cnr.cn/live/wxhebzhgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "河北交通广播",
+  "url": "http://satellitepull.cnr.cn/live/wxhebjtgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "河北经济广播",
+  "url": "http://satellitepull.cnr.cn/live/wxhebjjgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "河北生活广播",
+  "url": "http://satellitepull.cnr.cn/live/wxhebshgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "福建新闻广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32fjxwgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "福建都市广播·私家车987",
+  "url": "http://satellitepull.cnr.cn/live/wx32fjdndsgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "福建交通广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32fjdnjtgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "福建经济广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32fjdnjjgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "福建东南广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32fjdngb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "江西综合新闻广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32jiangxxwgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "江西信息交通广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32jiangxjtgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "山东交通广播",
+  "url": "http://satellitepull.cnr.cn/live/wxsdjtgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "山东体育休闲广播",
+  "url": "http://satellitepull.cnr.cn/live/wxsdtyxxgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "山东经济广播",
+  "url": "http://satellitepull.cnr.cn/live/wxsdjjgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "山东乡村广播",
+  "url": "http://satellitepull.cnr.cn/live/wxsdxcgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "绍兴之声",
+  "url": "http://live.shaoxing.com.cn/audio/s10001-xw1/index.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "绍兴交通广播",
+  "url": "http://live.shaoxing.com.cn/audio/s10001-jt2/index.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "陕西交通广播",
+  "url": "http://satellitepull.cnr.cn/live/wxsxxjtgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "陕西经济广播·896汽车调频",
+  "url": "http://satellitepull.cnr.cn/live/wxsxxjjgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "陕西农村广播",
+  "url": "http://satellitepull.cnr.cn/live/wxsxxncgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "陕西新闻广播",
+  "url": "http://satellitepull.cnr.cn/live/wxsxxxwgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "浙江之声",
+  "url": "http://satellitepull.cnr.cn/live/wxzjzs/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "浙江经济广播",
+  "url": "http://satellitepull.cnr.cn/live/wxzjjjgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "浙江交通之声",
+  "url": "http://satellitepull.cnr.cn/live/wxzjjtgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "浙江民生资讯广播",
+  "url": "http://satellitepull.cnr.cn/live/wxzjmsgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "浙江城市之声",
+  "url": "http://satellitepull.cnr.cn/live/wxzjcszs/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "浙江旅游之声",
+  "url": "http://satellitepull.cnr.cn/live/wxzj1045/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "重庆都市广播·私家车938",
+  "url": "http://satellitepull.cnr.cn/live/wxcqdsgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "万州综合广播",
+  "url": "http://123.146.162.24:8013/tslslive/L4cvRM0/hls/live_sd.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "万州交通广播",
+  "url": "http://123.146.162.24:8013/tslslive/gBEcw39/hls/live_sd.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "Nice FM",
+  "url": "http://netlive.zhxwzx.com/live/1047.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "广东新闻广播",
+  "url": "http://satellitepull.cnr.cn/live/wxgdxwgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "广东股市广播",
+  "url": "http://satellitepull.cnr.cn/live/wxgdgsgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "广东文体广播",
+  "url": "http://satellitepull.cnr.cn/live/wxgdwtgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "广东城市之声",
+  "url": "http://satellitepull.cnr.cn/live/wxgdcszs/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "广东南粤之声",
+  "url": "http://satellitepull.cnr.cn/live/wxnyzs/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "珠江经济台",
+  "url": "http://satellitepull.cnr.cn/live/wxgdzjjjt/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "南方生活广播",
+  "url": "http://satellitepull.cnr.cn/live/wxgdnfshgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "羊城交通广播",
+  "url": "http://satellitepull.cnr.cn/live/wxgdycjtt/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "深圳交通广播",
+  "url": "http://satellitepull.cnr.cn/live/wxszjjpl/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "惠州综合广播",
+  "url": "http://stream.hztvmg.com/gbtest2/sd/live.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "海南新闻广播",
+  "url": "http://satellitepull.cnr.cn/live/wxhainxwgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "海南交通广播",
+  "url": "http://satellitepull.cnr.cn/live/wxhainjtgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "四川交通广播",
+  "url": "http://satellitepull.cnr.cn/live/wxscjtgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "四川综合广播四川之声",
+  "url": "http://satellitepull.cnr.cn/live/wxsczhgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "贵州经济广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32gzjjgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "贵州旅游广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32gzlygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "贵州故事广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32gzgsgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "贵州综合广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32gzwxwzhgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "河南农村广播大象资讯台",
+  "url": "http://satellitepull.cnr.cn/live/wxhnncgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "河南新闻广播",
+  "url": "http://satellitepull.cnr.cn/live/wxhnxwgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "河南经济广播",
+  "url": "http://satellitepull.cnr.cn/live/wxhnjjgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "河南戏曲广播",
+  "url": "http://satellitepull.cnr.cn/live/wxhnxqgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "河南教育广播",
+  "url": "http://satellitepull.cnr.cn/live/wxhnlygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "河南信息广播",
+  "url": "http://satellitepull.cnr.cn/live/wxhnxxgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "吉林新闻综合广播",
+  "url": "http://satellitepull.cnr.cn/live/wxjlxwzhgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "吉林交通广播",
+  "url": "http://satellitepull.cnr.cn/live/wxjljtgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "吉林乡村广播",
+  "url": "http://satellitepull.cnr.cn/live/wxjlxcgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "延边新闻广播",
+  "url": "http://satellitepull.cnr.cn/live/wxybxwgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "辽宁之声",
+  "url": "http://satellitepull.cnr.cn/live/wxlnzhgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "辽宁乡村广播",
+  "url": "http://satellitepull.cnr.cn/live/wxlnxcgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "辽宁经济广播",
+  "url": "http://satellitepull.cnr.cn/live/wxlnjjtb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "辽宁交通广播",
+  "url": "http://satellitepull.cnr.cn/live/wxlnjtgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "福州左海之声",
+  "url": "http://live.zohi.tv/audio/s10001-FM901/index.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "福州交通之声",
+  "url": "http://live.zohi.tv/audio/s10001-FM876/index.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "福州新闻广播",
+  "url": "http://live.zohi.tv/audio/s10001-FM944/index.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "雅安综合广播",
+  "url": "https://m3u8channel.wuxianyaan.com/cms/audios/nmip-media/audiolive/audio10/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "雅安交通旅游广播",
+  "url": "https://m3u8channel.wuxianyaan.com/cms/audios/nmip-media/audiolive/audio12/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "徐州新闻综合广播",
+  "url": "http://stream1.huaihai.tv/aac_gbfm93/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "黑龙江新闻广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32hljxwgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "黑龙江交通广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32hljjtgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "黑龙江都市女性广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32hljnxgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "黑龙江生活广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32hljsjcgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "黑龙江高校广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32hljgxgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "黑龙江老年少儿广播·爱家调频",
+  "url": "http://satellitepull.cnr.cn/live/wx32hljajgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "黑龙江乡村广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32hljxcgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "黑龙江朝鲜语广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32hljcygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "内蒙古农村牧区广播绿野之声",
+  "url": "http://satellitepull.cnr.cn/live/wx32nmglyzs/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "内蒙古新闻广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32nmghyzhxwgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "内蒙古蒙语对外广播草原之声",
+  "url": "http://satellitepull.cnr.cn/live/wx32nmgdwgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "内蒙古蒙语新闻综合广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32nmgmygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "锡林郭勒汉语广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32nmgxlglhygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "锡林郭勒蒙语广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32nmgxlglmygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "阿拉善汉语广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32nmgalshygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "阿拉善蒙语广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32nmgalsmygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "呼伦贝尔汉语广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32nmghlbehygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "呼伦贝尔蒙语广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32nmghlbemygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "新疆新闻广播",
+  "url": "http://satellitepull.cnr.cn/live/wxxjxwgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "新疆交通广播",
+  "url": "http://satellitepull.cnr.cn/live/wxxjjtgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "新疆私家车广播",
+  "url": "http://satellitepull.cnr.cn/live/wxxjsjcgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "新疆绿色广播",
+  "url": "http://satellitepull.cnr.cn/live/wxxjlsgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "西藏都市生活广播",
+  "url": "http://satellitepull.cnr.cn/live/wxxzdsshgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "西藏对外交通广播",
+  "url": "http://satellitepull.cnr.cn/live/wxxzdwjtgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "西藏汉语广播",
+  "url": "http://satellitepull.cnr.cn/live/wxxzhygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "西藏藏语广播",
+  "url": "http://satellitepull.cnr.cn/live/wxxzzygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "广西教育广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32gbjyshgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "广西综合广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32gxrmgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "广西北部湾之声",
+  "url": "http://satellitepull.cnr.cn/live/wx32gxdwgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "广西交通广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32gxjtgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "云南新闻广播",
+  "url": "http://satellitepull.cnr.cn/live/wxynxwgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "云南经济广播·私家车电台",
+  "url": "http://satellitepull.cnr.cn/live/wxynjjgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "云南交通之声",
+  "url": "http://satellitepull.cnr.cn/live/wxynjtgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "云南民族广播",
+  "url": "http://satellitepull.cnr.cn/live/wxynmzgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "云南国际广播",
+  "url": "http://satellitepull.cnr.cn/live/wxynsegb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "青海新闻综合广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32qhwxzhgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "青海经济广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32qhjjgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "益阳之声",
+  "url": "http://fms.yyrtv.com:82/hls-live/livepkgr/_definst_/liveevent/fm997.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "益阳交通频道·汽车881",
+  "url": "http://fms.yyrtv.com:82/hls-live/livepkgr/_definst_/liveevent/fm881.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "开州之声",
+  "url": "http://183.64.174.171:10124/tlgb.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "欢乐调频",
+  "url": "http://starfish.bj.aliyun.007.qingting.fm:8000/huanletiaopin",
+  "group": "省市台"
+ },
+ {
+  "name": "房山电台",
+  "url": "http://live.funhillrm.com/3/sd/live.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "CNR音乐之声",
+  "url": "http://liveop.cctv.cn/hls/yyzs192/playlist.m3u8",
+  "group": "央广"
+ },
+ {
+  "name": "CNR经典音乐广播",
+  "url": "http://liveop.cctv.cn/hls/jdyygb192/playlist.m3u8",
+  "group": "央广"
+ },
+ {
+  "name": "安徽音乐广播",
+  "url": "http://satellitepull.cnr.cn/live/wxahyygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "陕西音乐广播·快乐988",
+  "url": "http://satellitepull.cnr.cn/live/wxsxxyygb/playlist.m3u8",
+  "group": "海外"
+ },
+ {
+  "name": "陕西青少广播·好听1055",
+  "url": "http://satellitepull.cnr.cn/live/wxsxxqcgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "北京经典969",
+  "url": "http://live.funhillrm.com/4/sd/live.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "旅游之声",
+  "url": "http://starfish.bj.aliyun.007.qingting.fm:8000/fm98.7lvyouzhisheng",
+  "group": "省市台"
+ },
+ {
+  "name": "山东音乐广播",
+  "url": "http://satellitepull.cnr.cn/live/wxsdyygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "山东经典音乐广播",
+  "url": "http://satellitepull.cnr.cn/live/wxsdshxxgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "湖南音乐之声·芒果音乐台",
+  "url": "http://a.live.hnradio.com/yypd/radio120k_yypd.m3u8?auth_key=1588751172-0-0-d97b858279c1c86650172b9913ea4af2",
+  "group": "省市台"
+ },
+ {
+  "name": "CRI HIT FM (广州)",
+  "url": "http://satellitepull.cnr.cn/live/wxhitfm/playlist.m3u8",
+  "group": "国际台"
+ },
+ {
+  "name": "新疆音乐广播MixFM1039",
+  "url": "http://livehywaudio2.chinamcache.com/xjtvs/gb06.m3u8?auth_key=1701481179-0-0-f5b0844d2432e7a4c6458ae7152483ba",
+  "group": "省市台"
+ },
+ {
+  "name": "江西音乐广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32jiangxyygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "PlayFM甬江之声",
+  "url": "http://netlive.zhxwzx.com/live/1001.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "内蒙古音乐之声",
+  "url": "http://satellitepull.cnr.cn/live/wx32nmgyygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "湖北经典音乐广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32hubyygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "广西音乐广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32gxwygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "广西经济广播·女主播电台",
+  "url": "http://satellitepull.cnr.cn/live/wx32gxjjgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "云南音乐广播",
+  "url": "http://satellitepull.cnr.cn/live/wxynyygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "江苏音乐广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32jsyygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "江苏经典流行音乐广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32jsjdlxyy/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "浙江音乐调频·动听968",
+  "url": "http://satellitepull.cnr.cn/live/wxzj968/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "河北音乐广播",
+  "url": "http://satellitepull.cnr.cn/live/wxhebyygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "深圳飞扬971",
+  "url": "http://satellitepull.cnr.cn/live/wxszfy971/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "深圳生活942",
+  "url": "http://satellitepull.cnr.cn/live/wxszsjcgb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "海南音乐广播",
+  "url": "http://satellitepull.cnr.cn/live/wxhainyygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "贵州音乐广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32gzyygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "宁夏音乐广播",
+  "url": "http://satellitepull.cnr.cn/live/wxnxyygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "黑龙江音乐广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32hljyygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "AsiaFM 亚洲音乐台",
+  "url": "http://asiafm.vip:8000/fm965",
+  "group": "海外"
+ },
+ {
+  "name": "WHIZ Radio 海口音乐广播",
+  "url": "http://starfish.sz.aliyun.005.qingting.fm:8000/haikouSIMULRADIO",
+  "group": "省市台"
+ },
+ {
+  "name": "青岛音乐体育广播",
+  "url": "http://video11.qtv.com.cn/zhiboytgb-sd/manifest.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "辽宁经典音乐广播",
+  "url": "http://satellitepull.cnr.cn/live/wxlnwygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "青海交通音乐广播",
+  "url": "http://satellitepull.cnr.cn/live/wx32qhjtyygb/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "绍兴私家车音乐广播",
+  "url": "http://live.shaoxing.com.cn/audio/s10001-xq3/index.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "武汉音乐广播",
+  "url": "http://stream.appwuhan.com/yypdzb/sd/live.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "武汉青少广播·M-radio",
+  "url": "http://stream.appwuhan.com/sepdzb/sd/live.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "烟台音乐广播",
+  "url": "http://live.yantaitv.cn/live/899686f2687848cdbe62b1c27f3b3fc1/111dcc2035384c579cb79a260591a4ea.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "惠州音乐广播",
+  "url": "http://stream.hztvmg.com/test17/playlist.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "CCTV新科动漫",
+  "url": "http://cctvalic.v.myalicdn.com/live/xinkedongman_1/index.m3u8?adapt=0&BR=audio",
+  "group": "电视伴音"
+ },
+ {
+  "name": "中国教育1",
+  "url": "https://wstvalic.v.myalicdn.com/wstv/cetv1_1/index.m3u8?adapt=0&BR=audio",
+  "group": "电视伴音"
+ },
+ {
+  "name": "中国教育2",
+  "url": "https://wstvalic.v.myalicdn.com/wstv/cetv2_1/index.m3u8?adapt=0&BR=audio",
+  "group": "电视伴音"
+ },
+ {
+  "name": "中国教育3",
+  "url": "https://wstvalic.v.myalicdn.com/wstv/cetv3_1/index.m3u8?adapt=0&BR=audio",
+  "group": "电视伴音"
+ },
+ {
+  "name": "中国教育4",
+  "url": "https://wstvalic.v.myalicdn.com/wstv/cetv4_1/index.m3u8?adapt=0&BR=audio",
+  "group": "电视伴音"
+ },
+ {
+  "name": "北京新闻",
+  "url": "https://wstvcpudali.v.myalicdn.com/wstvcpud/udrmbtv9_1/index.m3u8?adapt=0&BR=audio",
+  "group": "电视伴音"
+ },
+ {
+  "name": "北京文艺",
+  "url": "https://wstvcpudali.v.myalicdn.com/wstvcpud/udrmbtv2_1/index.m3u8?adapt=0&BR=audio",
+  "group": "电视伴音"
+ },
+ {
+  "name": "北京科教",
+  "url": "https://wstvcpudali.v.myalicdn.com/wstvcpud/udrmbtv3_1/index.m3u8?adapt=0&BR=audio",
+  "group": "电视伴音"
+ },
+ {
+  "name": "北京财经",
+  "url": "https://wstvcpudali.v.myalicdn.com/wstvcpud/udrmbtv5_1/index.m3u8?adapt=0&BR=audio",
+  "group": "电视伴音"
+ },
+ {
+  "name": "北京生活",
+  "url": "https://wstvcpudali.v.myalicdn.com/wstvcpud/udrmbtv7_1/index.m3u8?adapt=0&BR=audio",
+  "group": "电视伴音"
+ },
+ {
+  "name": "第一财经",
+  "url": "http://a1live.livecdn.yicai.com/live/radio_tv.m3u8",
+  "group": "电视伴音"
+ },
+ {
+  "name": "河北汽车音乐台",
+  "url": "https://radio.pull.hebtv.com/live/hebqcyy.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "合肥文艺广播",
+  "url": "https://hylive.hfbtv.com/lsdream/3kJdo0U/1000/live.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "北京音乐广播",
+  "url": "http://123.56.16.201:1935/live/fm974/96K/tzwj_video.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "宜昌音乐生活广播",
+  "url": "http://play.3xgd.com/fm/qct.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "金陵之声",
+  "url": "http://[2409:8087:2004:10::2786:474b]/ott.js.chinamobile.com/PLTV/3/224/3221227940/index.m3u8?icpid=4&RTS=1639880648&from=1&hms_devid=221&vqe=3",
+  "group": "省市台"
+ },
+ {
+  "name": "金陵之声",
+  "url": "http://[2409:8087:2004:10::2786:474b]/ott.js.chinamobile.com/PLTV/4/224/3221227940/index.m3u8?icpid=4&RTS=1639880648&from=1&hms_devid=221&vqe=3",
+  "group": "省市台"
+ },
+ {
+  "name": "四川岷江音乐",
+  "url": "http://scgctvshow.sctv.com/SRTRADIO/live/minjiangmusic/1.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "开封音乐广播",
+  "url": "http://live.dxhmt.cn:9081/gb/10200-4.m3u8",
+  "group": "省市台"
+ },
+ {
+  "name": "石家庄音乐广播",
+  "url": "http://pluslive2.sjzntv.cn/aac_yygb/playlist.m3u8",
+  "group": "省市台"
+ }
+]
